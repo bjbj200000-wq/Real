@@ -1,0 +1,3540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>박세윤같은 천재가 되기위한 지식쌓기 로그라이크</title>
+  <!-- 레트로 도트 폰트: 갈무리11 (한글 픽셀) & Press Start 2P (영문 픽셀) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       1. 순수 1-BIT / 8-BIT 언더테일 레트로 스타일 (100vh 무스크롤 단일 화면)
+       ======================================================================== */
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Galmuri11', 'Press Start 2P', monospace;
+      image-rendering: pixelated;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-pixel-en {
+      font-family: 'Press Start 2P', 'Galmuri11', monospace;
+    }
+
+    /* 전체 앱 컨테이너 (전체화면에서도 세로 간격이 과도하게 벌어지지 않도록 적정 높이 중앙 배치) */
+    #app {
+      width: 100%;
+      max-width: 920px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 760px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      background: #000000;
+    }
+
+    .ut-box {
+      border: 4px solid #ffffff;
+      background-color: #000000;
+    }
+
+    /* 상단 HUD: 바 테두리는 전체 너비 그대로 유지하고 내부 글씨만 오른쪽으로 여백 확보 */
+    .top-hud-bar {
+      margin-top: 2px;
+      padding: 6px 12px 6px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      font-size: 14px;
+      flex-shrink: 0;
+      gap: 8px;
+      min-height: 38px;
+      overflow: hidden;
+    }
+
+    /* 8-BIT 언더테일 커맨드 버튼 (이중 픽셀 보더 & 큼직한 터치 영역) */
+    .ut-cmd-btn {
+      border: 3px solid #ff8c00;
+      outline: 2px solid #000000;
+      box-shadow: inset 0 0 0 2px #331900, 3px 3px 0px #552800;
+      background: #080400;
+      color: #ff9d1c;
+      font-family: 'Galmuri11', monospace;
+      font-weight: bold;
+      font-size: 15.5px;
+      padding: 10px 12px;
+      min-height: 44px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.05s steps(1);
+    }
+    .ut-cmd-btn:hover:not(:disabled),
+    .ut-cmd-btn:active:not(:disabled),
+    .ut-cmd-btn.active-cmd {
+      border-color: #ffff00;
+      box-shadow: inset 0 0 0 2px #443300, 3px 3px 0px #776600;
+      background: #1a1500;
+      color: #ffff00;
+    }
+    .ut-cmd-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: inset 0 0 0 2px #443300;
+    }
+    .ut-cmd-btn:hover:not(:disabled) .heart-cursor,
+    .ut-cmd-btn.active-cmd .heart-cursor {
+      opacity: 1;
+    }
+    .ut-cmd-btn:disabled {
+      border-color: #3a3a3a;
+      box-shadow: inset 0 0 0 2px #161616;
+      background: #050505;
+      color: #555555;
+      cursor: not-allowed;
+    }
+
+    .ut-cmd-btn.mana-tab-btn {
+      border-color: #00cccc;
+      box-shadow: inset 0 0 0 2px #002b2b, 3px 3px 0px #004444;
+      background: #000c0c;
+      color: #00e5ff;
+    }
+    .ut-cmd-btn.mana-tab-btn:hover:not(:disabled),
+    .ut-cmd-btn.mana-tab-btn.active-cmd {
+      border-color: #66ffff;
+      box-shadow: inset 0 0 0 2px #004d4d, 3px 3px 0px #007777;
+      background: #002222;
+      color: #ffffff;
+    }
+
+    .heart-cursor {
+      color: #ff0000;
+      opacity: 0;
+      font-size: 14px;
+      line-height: 1;
+      text-shadow: 1px 1px 0 #550000;
+    }
+
+    /* 큼직한 선택지 버튼 */
+    .ut-choice-btn {
+      border: 3px solid #ffffff;
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Galmuri11', monospace;
+      font-size: 14.5px;
+      font-weight: bold;
+      padding: 7px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 38px;
+      line-height: 1.25;
+    }
+    .ut-choice-btn:hover:not(:disabled) {
+      border-color: #ffff00;
+      color: #ffff00;
+      background: #141400;
+    }
+    .ut-choice-btn:hover:not(:disabled) .choice-heart {
+      visibility: visible;
+    }
+    .ut-choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-heart {
+      color: #ff0000;
+      visibility: hidden;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* O/X 전용 대형 버튼 */
+    .ut-ox-btn {
+      border: 4px solid #ffffff;
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Galmuri11', monospace;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 8px;
+    }
+    .ut-ox-btn:hover:not(:disabled) {
+      border-color: #ffff00;
+      color: #ffff00;
+      background: #161600;
+    }
+    .ut-ox-btn:disabled {
+      cursor: default;
+    }
+
+    .ut-choice-correct {
+      border-color: #00ff00 !important;
+      color: #00ff00 !important;
+      background: #002800 !important;
+    }
+    .ut-choice-wrong {
+      border-color: #ff0000 !important;
+      color: #ff4444 !important;
+      background: #280000 !important;
+    }
+    .ut-choice-eliminated {
+      border-color: #333333 !important;
+      color: #444444 !important;
+      text-decoration: line-through;
+    }
+
+    /* 선지 스크롤 컨테이너 */
+    .q-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding-right: 2px;
+    }
+    .q-scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    .q-scroll-area::-webkit-scrollbar-thumb {
+      background: #666666;
+    }
+
+    /* 8-BIT 언더테일 인벤토리 / MANA 선택 드로어 & 버튼 */
+    .ut-drawer-box {
+      border: 3px solid #ffffff;
+      outline: 2px solid #000000;
+      box-shadow: inset 0 0 0 2px #262626;
+      background: #000000;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ut-drawer-box.mana-drawer {
+      border-color: #00e5ff;
+      box-shadow: inset 0 0 0 2px #002b33;
+    }
+    .ut-drawer-box.item-drawer {
+      border-color: #ff9d1c;
+      box-shadow: inset 0 0 0 2px #331e00;
+    }
+    .ut-slot-btn {
+      border: 2px solid #ffffff;
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Galmuri11', monospace;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 10px;
+      min-height: 36px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ut-slot-btn:hover:not(:disabled) {
+      border-color: #ffff00;
+      color: #ffff00;
+      background: #181500;
+    }
+    .ut-slot-btn:hover:not(:disabled) .slot-heart {
+      opacity: 1;
+    }
+    .ut-slot-btn:disabled {
+      border-color: #383838;
+      color: #555555;
+      cursor: not-allowed;
+    }
+    .ut-slot-btn.mana-slot {
+      border-color: #00cccc;
+      color: #99f3ff;
+    }
+    .ut-slot-btn.mana-slot:hover:not(:disabled) {
+      border-color: #ffff00;
+      color: #ffff00;
+      background: #002229;
+    }
+    .slot-heart {
+      color: #ff0000;
+      opacity: 0;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .q-scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    .q-scroll-area::-webkit-scrollbar-thumb {
+      background: #666666;
+    }
+
+    /* 애니메이션 */
+    @keyframes utFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .monster-float {
+      animation: utFloat 1.5s steps(2, end) infinite;
+    }
+
+    @keyframes utHitShake {
+      0% { transform: translate(0, 0); filter: invert(1); }
+      25% { transform: translate(-11px, 0); filter: invert(0); }
+      50% { transform: translate(11px, 0); filter: invert(1); }
+      75% { transform: translate(-8px, 0); filter: invert(0); }
+      100% { transform: translate(0, 0); filter: invert(0); }
+    }
+    .monster-hit {
+      animation: utHitShake 0.4s steps(1, end);
+    }
+
+    @keyframes screenHurt {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 4px); }
+      50% { transform: translate(8px, -4px); }
+      75% { transform: translate(-6px, 2px); }
+    }
+    .screen-shake {
+      animation: screenHurt 0.35s steps(1, end);
+    }
+
+    /* 레전더리 절대영역 테두리 & 텍스트 */
+    @keyframes legendaryAura {
+      0%, 100% { box-shadow: inset 0 0 0 4px #ff00ff, inset 0 0 22px rgba(255, 0, 255, 0.4); }
+      50% { box-shadow: inset 0 0 0 6px #ff1144, inset 0 0 28px rgba(255, 17, 68, 0.5); }
+    }
+    .legendary-frame {
+      animation: legendaryAura 0.7s steps(2, end) infinite;
+    }
+
+    @keyframes mysteryBlink {
+      0%, 100% { color: #ff2255; text-shadow: 0 0 6px #ff00ff; }
+      50% { color: #ff66ff; text-shadow: 0 0 8px #ff0000; }
+    }
+    .mystery-diff-badge {
+      animation: mysteryBlink 0.6s steps(1, end) infinite;
+      font-weight: bold;
+    }
+
+    /* COMBO 모드 테두리 */
+    @keyframes comboPulse {
+      0%, 100% { box-shadow: inset 0 0 0 3px #ffff00; }
+      50% { box-shadow: inset 0 0 0 5px #ff8c00; }
+    }
+    .combo-frame {
+      animation: comboPulse 0.8s steps(2, end) infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .blink-cursor {
+      animation: cursorBlink 0.7s steps(1, end) infinite;
+    }
+
+    /* HP 바 */
+    .hp-bar-outer {
+      border: 2px solid #ffffff;
+      background: #440000;
+      height: 16px;
+      padding: 1px;
+    }
+    .hp-bar-inner-player {
+      background: #ffff00;
+      height: 100%;
+      transition: width 0.2s steps(4);
+    }
+    .hp-bar-inner-monster {
+      background: #00ff00;
+      height: 100%;
+      transition: width 0.2s steps(4);
+    }
+
+    /* 입력창 */
+    .ut-input {
+      background: #000000;
+      border: 3px solid #ffffff;
+      color: #ffff00;
+      font-family: 'Galmuri11', monospace;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 10px 14px;
+      outline: none;
+      width: 100%;
+      user-select: text;
+    }
+    .ut-input:focus {
+      border-color: #ffff00;
+    }
+
+    .speech-bubble {
+      border: 3px solid #ffffff;
+      background: #000000;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      max-width: 360px;
+    }
+
+    .battle-ticker {
+      border: 2px solid #777777;
+      background: #080808;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: #eeeeee;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ut-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (max-width: 640px) {
+      #app {
+        padding: 5px 6px;
+        gap: 5px;
+      }
+      .top-hud-bar {
+        padding: 5px 8px 5px 56px;
+        font-size: 12.5px;
+        gap: 6px;
+        min-height: 34px;
+      }
+      .ut-choice-btn {
+        font-size: 13px;
+        padding: 6px 8px;
+        min-height: 35px;
+      }
+      .ut-ox-btn {
+        min-height: 70px;
+      }
+      .ut-cmd-btn {
+        font-size: 13.5px;
+        padding: 9px 6px;
+        min-height: 42px;
+        gap: 4px;
+      }
+      .speech-bubble {
+        font-size: 12px;
+        padding: 6px 8px;
+        max-width: 205px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    /* ========================================================================
+       2. 8-BIT 칩튠 BGM & 효과음 엔진 (Web Audio API)
+       ======================================================================== */
+    const SoundEngine = {
+      ctx: null,
+      sfxMuted: false,
+      bgmMuted: false,
+      currentBgm: null,
+      bgmTimer: null,
+      stepIndex: 0,
+      _lastCombo: false,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      playTone(freq, type = 'square', duration = 0.08, delay = 0, vol = 0.12) {
+        if (this.sfxMuted || !freq) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
+      },
+
+      playBgmNote(freq, type = 'square', duration = 0.14, vol = 0.036) {
+        if (this.bgmMuted || !freq) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
+      },
+
+      startBgm(trackName, isHotCombo = false) {
+        if (this.currentBgm === trackName && this.bgmTimer && this._lastCombo === isHotCombo) return;
+        this.stopBgm();
+        this.currentBgm = trackName;
+        this._lastCombo = isHotCombo;
+        this.stepIndex = 0;
+
+        const N = {
+          E2: 82.41, Fs2: 92.50, G2: 98.00, Ab2: 103.83, A2: 110.00, Bb2: 116.54, B2: 123.47,
+          C3: 130.81, Cs3: 138.59, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Ab3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
+          C4: 261.63, Cs4: 277.18, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Ab4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+          C5: 523.25, Cs5: 554.37, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00
+        };
+
+        const TRACKS = {
+          battle: {
+            tempo: isHotCombo ? 132 : 165,
+            lead: [
+              N.E4, N.G4, N.A4, N.B4, N.C5, N.B4, N.A4, N.G4,
+              N.E4, N.G4, N.B4, N.D5, N.C5, N.B4, N.A4, 0,
+              N.F4, N.A4, N.C5, N.E5, N.D5, N.C5, N.B4, N.A4,
+              N.G4, N.B4, N.D5, N.B4, N.E5, 0, N.E5, 0
+            ],
+            bass: [
+              N.A3, 0, N.E3, 0, N.A3, 0, N.E3, 0,
+              N.G3, 0, N.D3, 0, N.G3, 0, N.D3, 0,
+              N.F3, 0, N.C3, 0, N.F3, 0, N.C3, 0,
+              N.E3, 0, N.B3, 0, N.E3, N.G3, N.B3, 0
+            ]
+          },
+          boss: {
+            tempo: 130,
+            lead: [
+              N.D4, N.D4, N.A4, N.Ab4, N.G4, N.F4, N.D4, N.F4,
+              N.G4, N.C4, N.C4, N.A4, N.Ab4, N.G4, N.F4, N.G4,
+              N.Bb3, N.Bb3, N.A4, N.Ab4, N.G4, N.F4, N.D4, N.F4,
+              N.A3, N.A3, N.E4, N.F4, N.G4, N.A4, N.D5, 0
+            ],
+            bass: [
+              N.D3, N.D3, N.D3, N.D3, N.D3, N.D3, N.D3, N.D3,
+              N.C3, N.C3, N.C3, N.C3, N.C3, N.C3, N.C3, N.C3,
+              N.Bb3, N.Bb3, N.Bb3, N.Bb3, N.Bb3, N.Bb3, N.Bb3, N.Bb3,
+              N.A3, N.A3, N.A3, N.A3, N.A3, N.A3, N.A3, 0
+            ]
+          },
+          legendary: {
+            tempo: 110,
+            lead: [
+              N.E5, N.B4, N.G4, N.E4, N.Eb5, N.B4, N.Fs4, N.Eb4,
+              N.D5, N.Bb4, N.G4, N.D4, N.Cs5, N.A4, N.E4, N.Cs4,
+              N.C5, N.G4, N.E4, N.C4, N.B4, N.Fs4, N.Eb4, N.B3,
+              N.E4, N.G4, N.B4, N.Eb5, N.E5, 0, N.E5, 0
+            ],
+            bass: [
+              N.E2, 0, N.E2, N.G2, N.B2, 0, N.Eb3, 0,
+              N.D3, 0, N.Bb2, 0, N.Cs3, 0, N.A2, 0,
+              N.C3, 0, N.G2, 0, N.B2, 0, N.Fs2, 0,
+              N.E2, N.E2, N.B2, N.E3, N.E2, 0, N.E2, 0
+            ]
+          },
+          devil: {
+            tempo: 155,
+            lead: [
+              N.A4, N.E4, N.C4, N.Eb4, N.E4, 0, N.Ab4, N.E4,
+              N.A4, N.C5, N.B4, N.Ab4, N.E4, 0, 0, 0,
+              N.F4, N.D4, N.B3, N.D4, N.Ab4, N.F4, N.D4, N.B3,
+              N.E4, N.Ab4, N.B4, N.D5, N.C5, N.B4, N.A4, 0
+            ],
+            bass: [
+              N.A2, N.E3, N.E3, N.A2, N.E3, N.E3, N.Ab2, N.E3,
+              N.A2, N.E3, N.E3, N.Ab2, N.E3, N.E3, N.E2, 0,
+              N.D3, N.F3, N.F3, N.D3, N.F3, N.F3, N.B2, N.F3,
+              N.E2, N.E3, N.Ab3, N.B3, N.A3, 0, N.A2, 0
+            ]
+          },
+          shop: {
+            tempo: 185,
+            lead: [
+              N.C4, N.E4, N.G4, N.E4, N.A4, N.G4, N.E4, 0,
+              N.D4, N.F4, N.A4, N.F4, N.G4, N.E4, N.C4, 0,
+              N.E4, N.G4, N.C5, N.B4, N.A4, N.G4, N.F4, N.E4,
+              N.D4, N.G4, N.B4, N.D5, N.C5, 0, N.C5, 0
+            ],
+            bass: [
+              N.C3, 0, N.G3, 0, N.C3, 0, N.G3, 0,
+              N.F3, 0, N.C3, 0, N.G3, 0, N.D3, 0,
+              N.C3, 0, N.E3, 0, N.F3, 0, N.Fs4, 0,
+              N.G3, 0, N.G3, 0, N.C3, 0, N.C3, 0
+            ]
+          }
+        };
+
+        const track = TRACKS[trackName];
+        if (!track) return;
+
+        const leadWave = trackName === 'legendary' ? 'sawtooth' : 'square';
+        const bassVol = trackName === 'legendary' ? 0.068 : 0.048;
+
+        this.bgmTimer = setInterval(() => {
+          if (this.bgmMuted) return;
+          const idx = this.stepIndex % track.lead.length;
+          const lNote = track.lead[idx];
+          const bNote = track.bass[idx];
+          if (lNote) this.playBgmNote(lNote, leadWave, (track.tempo / 1000) * 0.85, 0.036);
+          if (bNote) this.playBgmNote(bNote, 'triangle', (track.tempo / 1000) * 0.92, bassVol);
+          this.stepIndex++;
+        }, track.tempo);
+      },
+
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+        this.currentBgm = null;
+      },
+
+      toggleBgm() { this.bgmMuted = !this.bgmMuted; },
+      toggleSfx() {
+        this.sfxMuted = !this.sfxMuted;
+        if (!this.sfxMuted) this.select();
+      },
+
+      select() { this.playTone(784, 'square', 0.045, 0, 0.09); },
+
+      blip(pitch = 420) {
+        this.playTone(pitch, 'square', 0.026, 0, 0.07);
+      },
+
+      correct() {
+        this.playTone(523.25, 'square', 0.06, 0.00, 0.13);
+        this.playTone(659.25, 'square', 0.06, 0.055, 0.13);
+        this.playTone(783.99, 'square', 0.07, 0.11, 0.14);
+        this.playTone(1046.50, 'triangle', 0.22, 0.165, 0.18);
+        this.playTone(1318.51, 'sine', 0.18, 0.20, 0.12);
+      },
+
+      hitMonster() {
+        this.correct();
+        this.playTone(987.77, 'square', 0.05, 0.04, 0.11);
+        this.playTone(1567.98, 'triangle', 0.14, 0.09, 0.12);
+      },
+
+      wrong() {
+        this.playTone(146.83, 'sawtooth', 0.14, 0.00, 0.16);
+        this.playTone(110.00, 'sawtooth', 0.22, 0.11, 0.18);
+      },
+
+      kill() {
+        this.playTone(523.25, 'square', 0.06, 0.00, 0.13);
+        this.playTone(659.25, 'square', 0.06, 0.06, 0.13);
+        this.playTone(783.99, 'square', 0.06, 0.12, 0.13);
+        this.playTone(1046.50, 'square', 0.24, 0.18, 0.16);
+      },
+
+      legendaryAppear() {
+        this.playTone(110, 'sawtooth', 0.15, 0.00, 0.18);
+        this.playTone(146.83, 'sawtooth', 0.15, 0.12, 0.18);
+        this.playTone(220, 'sawtooth', 0.15, 0.24, 0.18);
+        this.playTone(440, 'square', 0.30, 0.36, 0.20);
+      },
+
+      coinFlip() {
+        for (let i = 0; i < 6; i++) {
+          this.playTone(900 + (i % 2) * 450, 'square', 0.04, i * 0.06, 0.11);
+        }
+      },
+
+      manaCast() {
+        this.playTone(587.33, 'square', 0.05, 0.00, 0.14);
+        this.playTone(739.99, 'square', 0.05, 0.05, 0.14);
+        this.playTone(880.00, 'square', 0.05, 0.10, 0.14);
+        this.playTone(1174.66, 'square', 0.22, 0.15, 0.16);
+      },
+
+      buy() {
+        this.playTone(987.77, 'square', 0.06, 0, 0.13);
+        this.playTone(1318.51, 'square', 0.15, 0.06, 0.14);
+      },
+
+      heal() {
+        this.playTone(440, 'triangle', 0.07, 0, 0.15);
+        this.playTone(554.37, 'triangle', 0.07, 0.06, 0.15);
+        this.playTone(659.25, 'triangle', 0.15, 0.12, 0.16);
+      },
+
+      gameOverJingle() {
+        this.stopBgm();
+        this.playTone(392.00, 'triangle', 0.18, 0.00, 0.15);
+        this.playTone(369.99, 'triangle', 0.18, 0.20, 0.15);
+        this.playTone(349.23, 'triangle', 0.18, 0.40, 0.15);
+        this.playTone(329.63, 'triangle', 0.40, 0.60, 0.16);
+      }
+    };
+
+    /* ========================================================================
+       3. 10개 분야별 맞춤형 1-BIT 픽셀 아트 SVG 스프라이트
+       ======================================================================== */
+    const PIXEL_SPRITES = {
+      history: [
+        "0000011001100000",
+        "0001111111111000",
+        "0011111111111100",
+        "0111111111111110",
+        "1111111111111111",
+        "0011001111001100",
+        "0011011111101100",
+        "0011111001111100",
+        "0111111001111110",
+        "0110111111110110",
+        "1100111111110011",
+        "0000111001110000"
+      ],
+      people: [
+        "0000011111100000",
+        "0000111111110000",
+        "0001101111011000",
+        "0001101111011000",
+        "0001111001111000",
+        "0000111111110000",
+        "0000011111100000",
+        "0011111111111100",
+        "0111111111111110",
+        "0111111111111110",
+        "0000111111110000",
+        "0011111111111100"
+      ],
+      science: [
+        "0000100000100000",
+        "0000011111100000",
+        "0000001111000000",
+        "0000001111000000",
+        "0000011001100000",
+        "0000110000110000",
+        "0001101001011000",
+        "0011000000001100",
+        "0111111111111110",
+        "0111011111101110",
+        "0111111111111110",
+        "0011111111111100"
+      ],
+      general: [
+        "0011111111111100",
+        "0111111111111110",
+        "0110011111100110",
+        "0110110000110110",
+        "0110000001100110",
+        "0110000111000110",
+        "0110000110000110",
+        "0110000000000110",
+        "0110000110000110",
+        "0111111111111110",
+        "0011111111111100",
+        "0001100000011000"
+      ],
+      geography: [
+        "0000111111110000",
+        "0011100110011100",
+        "0110001111000110",
+        "0110111110001110",
+        "1110111000111111",
+        "1100010001111011",
+        "1100000011110011",
+        "1110001111000111",
+        "0110011100001110",
+        "0011100001111100",
+        "0000111111110000",
+        "0011111111111100"
+      ],
+      literature: [
+        "1100000000000011",
+        "1110011111100111",
+        "1111110000111111",
+        "0111110110111110",
+        "0011110000111100",
+        "0001110110111000",
+        "0001110000111000",
+        "0001110110111000",
+        "0001111111111000",
+        "0000111111110000",
+        "0000011001100000",
+        "0000110000110000"
+      ],
+      art: [
+        "0000000111111100",
+        "0000000111111110",
+        "0000000110000110",
+        "0000000110000000",
+        "0000000110000000",
+        "0001111110000000",
+        "0011111110000000",
+        "0110110110000000",
+        "0111111110000000",
+        "0111111100000000",
+        "0011111000000000",
+        "0001100110000000"
+      ],
+      sports: [
+        "0011111111111100",
+        "1111111111111111",
+        "1011011111101101",
+        "1011011111101101",
+        "1111111111111111",
+        "0011111111111100",
+        "0001111111111000",
+        "0000011111100000",
+        "0000001111000000",
+        "0000011111100000",
+        "0001111111111000",
+        "0011111111111100"
+      ],
+      tech: [
+        "0001000000001000",
+        "0000100000010000",
+        "0011111111111100",
+        "0110000000000110",
+        "0110111001110110",
+        "0110101001010110",
+        "0110000000000110",
+        "0110011111100110",
+        "0011111111111100",
+        "0000110000110000",
+        "0011110000111100",
+        "0011110000111100"
+      ],
+      nature: [
+        "0001110000111000",
+        "0011011001101100",
+        "0110001111000110",
+        "0110100110010110",
+        "0111110000111110",
+        "0011111111111100",
+        "0000001111000000",
+        "0011101111011100",
+        "0111111111111110",
+        "0000001111000000",
+        "0000111111110000",
+        "0011111111111100"
+      ],
+      shopkeeper: [
+        "0001100000011000",
+        "0011110000111100",
+        "0111111111111110",
+        "1110011111100111",
+        "1110011111100111",
+        "1111110110111111",
+        "0111111111111110",
+        "0011111111111100",
+        "0111011111101110",
+        "1111011111101111",
+        "1111011111101111",
+        "0011111001111100"
+      ],
+      devil: [
+        "0110000000000110",
+        "1111001111001111",
+        "0111111111111110",
+        "0011111111111100",
+        "0111001111001110",
+        "0111011111101110",
+        "0111111001111110",
+        "0011101111011100",
+        "0001111111111000",
+        "0111111111111110",
+        "1101111001111011",
+        "0001110000111000"
+      ],
+      boss: [
+        "0100010000100010",
+        "0110111001110110",
+        "0011111111111100",
+        "0111111111111110",
+        "1110011111100111",
+        "1110111111110111",
+        "1111110000111111",
+        "0111101001011110",
+        "1111101001011111",
+        "1101111111111011",
+        "1001110000111001",
+        "0011100000011100"
+      ],
+      legendary: [
+        "1010010110100101",
+        "1110111111110111",
+        "0111111111111110",
+        "0011001111001100",
+        "0111011111101110",
+        "1111110110111111",
+        "1011111111111101",
+        "0011101001011100",
+        "0111111111111110",
+        "1101110000111011",
+        "1001111111111001",
+        "0011110000111100"
+      ],
+      goblin: [
+        "0010000000000100",
+        "0111001111001110",
+        "1101111111111011",
+        "0001101111011000",
+        "0001111001111000",
+        "0000111111110000",
+        "0011111111111100",
+        "0110111111110110",
+        "0110110110110110",
+        "0000111111110000",
+        "0001110000111000",
+        "0011100000011100"
+      ],
+      titleHero: [
+        "0011100000011100",
+        "0111110000111110",
+        "1111111001111111",
+        "1111111111111111",
+        "1111111111111111",
+        "0111111111111110",
+        "0011111111111100",
+        "0001111111111000",
+        "0000111111110000",
+        "0000011111100000",
+        "0000001111000000",
+        "0000000110000000"
+      ],
+      iconBag: [
+        "00001111110000",
+        "00010000001000",
+        "00111111111100",
+        "01111111111110",
+        "01111100111110",
+        "01111111111110",
+        "01111111111110",
+        "01111111111110",
+        "00111111111100"
+      ],
+      iconFlame: [
+        "00000011000000",
+        "00000111100000",
+        "00001111110000",
+        "00011100111000",
+        "00111000011100",
+        "00111011011100",
+        "00111111111100",
+        "00011111111000",
+        "00001111110000"
+      ],
+      iconBook: [
+        "01111111111100",
+        "01100000000110",
+        "01101111110110",
+        "01100000000110",
+        "01101111100110",
+        "01100000000110",
+        "01111111111100",
+        "01000000000110",
+        "01111111111110"
+      ]
+    };
+
+    function renderPixelSvg(spriteKey, size = 122, color = '#ffffff') {
+      const grid = PIXEL_SPRITES[spriteKey] || PIXEL_SPRITES.general;
+      const rows = grid.length;
+      const cols = grid[0].length;
+      let rects = '';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c] === '1') {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="${color}" />`;
+          }
+        }
+      }
+      return `<svg width="${size}" height="${Math.round(size * (rows / cols))}" viewBox="0 0 ${cols} ${rows}" shape-rendering="crispEdges" style="display:block;">${rects}</svg>`;
+    }
+
+    /* ========================================================================
+       4. 10개 분야 메타데이터 & 750+ 고유 문제 은행 생성 엔진
+       ======================================================================== */
+    const CATEGORIES = {
+      history: {
+        id: 'history',
+        name: '역사',
+        monsters: ['고대 장군 투구', '왕조의 연대기 망령', '청동검 수호기사'],
+        bosses: ['연대기의 폭군 크로노스', '천년 제국의 불멸 황제'],
+        quote: '* 묵직한 투구 너머로 역사의 무게가 느껴진다.',
+        banterHit: '"크윽! 역사는 승자의 기록이라더니...!"',
+        banterMiss: '"과거를 잊은 자에게 미래는 없다!"'
+      },
+      people: {
+        id: 'people',
+        name: '인물',
+        monsters: ['대리석 위인 흉상', '가면 쓴 전기 작가', '명언 읊는 조각상'],
+        bosses: ['영웅들의 기억 수집가', '만인의 초상화 대현자'],
+        quote: '* 위인의 흉상이 날카로운 눈빛으로 응시한다.',
+        banterHit: '"내 위인전에 오타가 났을 리가 없는데!"',
+        banterMiss: '"그 이름조차 모른단 말이냐? 한심하군!"'
+      },
+      science: {
+        id: 'science',
+        name: '과학',
+        monsters: ['폭발 직전 플라스크', '양자 역학 슬라임', '방사능 실험관'],
+        bosses: ['엔트로피의 화신 오메가', '절대영도의 물리학자'],
+        quote: '* 플라스크 속에서 기묘한 용액이 부글거린다.',
+        banterHit: '"계산에 오차는 없었는데... 비과학적이야!"',
+        banterMiss: '"실험 실패! 네 체력이 증발하는군!"'
+      },
+      general: {
+        id: 'general',
+        name: '기초 상식',
+        monsters: ['물음표 백과사전', '수수께끼 퀴즈 유령', '잡학다식 도깨비'],
+        bosses: ['모든 지식을 삼킨 대왕 미믹', '진리의 문지기 스핑크스'],
+        quote: '* 백과사전이 페이지를 펄럭이며 덤벼든다.',
+        banterHit: '"어라? 이걸 상식으로 알고 있다니!"',
+        banterMiss: '"상식 밖의 오답이로군! 크크크!"'
+      },
+      geography: {
+        id: 'geography',
+        name: '지리/문화',
+        monsters: ['회전하는 지구본 골렘', '나침반 정령', '신기루 모래괴물'],
+        bosses: ['대륙을 움직이는 세계수', '칠대양의 심해 거신'],
+        quote: '* 지구본이 맹렬히 회전하며 지축을 흔든다.',
+        banterHit: '"경도와 위도가 완전히 뒤틀렸다!"',
+        banterMiss: '"길을 잃었군! 영원히 사막을 헤매라!"'
+      },
+      literature: {
+        id: 'literature',
+        name: '언어/문학',
+        monsters: ['날개 달린 고서적', '잉크 방울 괴물', '맞춤법 감시자'],
+        bosses: ['봉인된 금서고의 마도서', '언어의 바벨탑 수호신'],
+        quote: '* 고서적이 날개를 퍼덕이며 활자를 뿜어낸다.',
+        banterHit: '"맞춤법이 완벽해... 잉크가 번진다!"',
+        banterMiss: '"비문(非文)이다! 교정 펜으로 혼내주마!"'
+      },
+      art: {
+        id: 'art',
+        name: '예술/음악',
+        monsters: ['폭주하는 8분음표', '물감 뒤집어쓴 팔레트', '삐걱이는 메트로놈'],
+        bosses: ['광기의 교향곡 지휘자', '르네상스의 황금비율 거인'],
+        quote: '* 기묘한 음표가 춤추며 불협화음을 연주한다.',
+        banterHit: '"완벽한 화음이다...! 박자가 무너진다!"',
+        banterMiss: '"음정 이탈! 청중들이 야유를 보낸다!"'
+      },
+      sports: {
+        id: 'sports',
+        name: '스포츠',
+        monsters: ['황금 챔피언 트로피', '폭주하는 축구공', '호루라기 심판 유령'],
+        bosses: ['올림피아의 불꽃 투사', '무패의 챔피언 타이탄'],
+        quote: '* 황금 트로피가 승부의 열기를 뿜어낸다.',
+        banterHit: '"골인!! 수비벽이 완전히 뚫렸다!"',
+        banterMiss: '"삐빅-! 파울! 레드카드를 받아라!"'
+      },
+      tech: {
+        id: 'tech',
+        name: 'IT/기술',
+        monsters: ['CRT 모니터 로봇', '버그 덩어리 슬라임', '404 에러 유령'],
+        bosses: ['초지능 메인프레임 코어', '사이버 스페이스의 지배자'],
+        quote: '* 모니터 화면에 0과 1의 노이즈가 번쩍인다.',
+        banterHit: '"치명적 예외 발생! 시스템 방화벽 붕괴!"',
+        banterMiss: '"Syntax Error! 네 HP를 디버깅하겠다!"'
+      },
+      nature: {
+        id: 'nature',
+        name: '자연/생물',
+        monsters: ['거대 식충식물', '심해 발광 아귀', '고대 화석 삼엽충'],
+        bosses: ['대자연의 분노 베히모스', '생태계의 정점 키메라'],
+        quote: '* 식충식물이 날카로운 이빨을 딱딱거린다.',
+        banterHit: '"생태계 먹이사슬이 역전당했다!"',
+        banterMiss: '"자연선택의 법칙에 따라 도태되어라!"'
+      }
+    };
+
+    const HANDCRAFTED_BANK = {
+      history: [
+        { type: 'choice', diff: 1, q: '훈민정음이 반포된 해는 언제인가요?', options: ['1443년', '1446년', '1492년', '1392년'], answer: '1446년', hint: '창제(1443) 3년 뒤 반포' },
+        { type: 'ox', diff: 1, q: '조선을 건국한 태조 이성계는 한양을 수도로 삼았다.', answer: 'O', hint: '1394년 한양으로 천도' },
+        { type: 'choice', diff: 1, q: '삼국 시대 한반도 북부와 만주 일대를 호령했던 나라는?', options: ['고구려', '백제', '신라', '가야'], answer: '고구려', hint: '주몽이 건국한 나라' },
+        { type: 'choice', diff: 1, q: '고조선을 건국한 시조의 이름은 무엇인가요?', options: ['단군왕검', '주몽', '박혁거세', '온조'], answer: '단군왕검', hint: '홍익인간 이념' },
+        { type: 'choice', diff: 2, q: '고구려 을지문덕 장군이 수나라 별동대를 물리친 전투는?', options: ['살수대첩', '귀주대첩', '한산도대첩', '행주대첩'], answer: '살수대첩', hint: '청천강에서 수공으로 승리' },
+        { type: 'short', diff: 2, q: '1919년 3월 1일 일어난 전국적 독립 만세 운동은? (4글자)', answers: ['3.1운동', '삼일운동', '3·1운동', '31운동'], hint: 'ㅅㅇㅇㄷ' },
+        { type: 'choice', diff: 2, q: '이순신 장군이 학익진 전법으로 왜군을 대파한 해전은?', options: ['한산도대첩', '명량해전', '노량해전', '옥포해전'], answer: '한산도대첩', hint: '1592년 7월 거북선 활약' },
+        { type: 'choice', diff: 2, q: '임진왜란 때 행주산성에서 왜군을 크게 물리친 장군은?', options: ['권율', '김시민', '곽재우', '이순신'], answer: '권율', hint: '행주치마 유래와 관련된 대첩' },
+        { type: 'choice', diff: 3, q: '수원 화성 축조 시 거중기를 설계한 조선 후기 실학자는?', options: ['정약용', '박지원', '김정호', '이익'], answer: '정약용', hint: '호는 다산입니다' },
+        { type: 'ox', diff: 3, q: '발해를 건국한 대조영은 고구려 장수 출신이다.', answer: 'O', hint: '698년 동모산에서 건국' },
+        { type: 'choice', diff: 3, q: '신라의 삼국 통일 과정에서 나당연합군이 백제를 멸망시킨 해는?', options: ['660년', '668년', '676년', '645년'], answer: '660년', hint: '황산벌 전투가 있었던 해' },
+        { type: 'choice', diff: 3, q: '신라 화랑도가 지켜야 할 세속오계를 지은 승려는?', options: ['원광법사', '원효대사', '의상대사', '혜초'], answer: '원광법사', hint: '사군이충·사친이효·교우이신·임전무퇴·살생유택' },
+        { type: 'choice', diff: 4, q: '고려 강감찬 장군이 거란의 10만 대군을 물리친 전투는?', options: ['귀주대첩', '황산벌전투', '명량해전', '안시성전투'], answer: '귀주대첩', hint: '1019년 고려의 3대 대첩 중 하나' },
+        { type: 'short', diff: 4, q: '조선 시대 붕당 정치를 탕평책으로 극복하려 했던 영조의 손자 왕은? (2글자)', answers: ['정조'], hint: '수원 화성을 건설한 임금' },
+        { type: 'choice', diff: 4, q: '조선 태종 때 백성의 억울함을 호소하도록 대궐 밖에 설치한 북은?', options: ['신문고', '자격루', '앙부일구', '측우기'], answer: '신문고', hint: '두드려서 억울함을 알리는 북' },
+        { type: 'ox', diff: 4, q: '고려 시대의 수도는 개경(현재의 개성)이었다.', answer: 'O', hint: '왕건이 송악으로 천도' },
+        { type: 'choice', diff: 5, q: '세계 최고(最古)의 금속활자본으로 유네스코에 등재된 고려 서적은?', options: ['직지심체요절', '팔만대장경', '삼국사기', '무구정광대다라니경'], answer: '직지심체요절', hint: '1377년 청주 흥덕사 인쇄' },
+        { type: 'choice', diff: 5, q: '고려 성종 때 거란의 1차 침입을 외교 담판으로 물리치고 강동 6주를 확보한 인물은?', options: ['서희', '윤관', '최영', '정몽주'], answer: '서희', hint: '소손녕과의 외교 담판' },
+        { type: 'choice', diff: 5, q: '병자호란 당시 인조가 청나라 태종에게 항복의 예를 행한 곳은?', options: ['삼전도', '남한산성', '강화도', '행주산성'], answer: '삼전도', hint: '서울 송파구 석촌호수 부근' },
+        { type: 'choice', diff: 6, q: '대한제국 수립 후 고종이 황제 즉위식을 거행한 제단은?', options: ['환구단', '사직단', '종묘', '선농단'], answer: '환구단', hint: '서울 소공동에 위치' },
+        { type: 'ox', diff: 6, q: '백제의 근초고왕은 전성기를 이끌며 고구려의 평양성을 공격해 고국원왕을 전사시켰다.', answer: 'O', hint: '4세기 백제의 최대 전성기' },
+        { type: 'choice', diff: 6, q: '고려 시대 최무선이 화약을 개발하여 왜구를 격퇴한 전투는?', options: ['진포대첩', '황산대첩', '관산성전투', '귀주대첩'], answer: '진포대첩', hint: '함포(화포)를 이용한 최초의 해전' },
+        { type: 'choice', diff: 7, q: '신라 법흥왕 때 불교 공인을 위해 순교한 인물은?', options: ['이차돈', '원효', '의상', '혜초'], answer: '이차돈', hint: '목에서 흰 피가 솟았다는 설화' },
+        { type: 'choice', diff: 7, q: '고려 예종 때 여진족을 정벌하고 동북 9성을 축조한 장군은?', options: ['윤관', '강감찬', '척준경', '김종서'], answer: '윤관', hint: '별무반을 조직해 여진 정벌' },
+        { type: 'choice', diff: 7, q: '조선 정조 때 서얼 출신 실학자 유득공, 박제가 등을 등용한 왕실 도서관은?', options: ['규장각', '집현전', '홍문관', '성균관'], answer: '규장각', hint: '개혁 정치의 산실' },
+        { type: 'short', diff: 8, q: '삼국유사를 저술한 고려 시대의 승려는? (2글자)', answers: ['일연'], hint: 'ㅇㅇ' },
+        { type: 'choice', diff: 8, q: '1866년 병인양요 당시 외규장각 도서를 약탈해 간 나라는?', options: ['프랑스', '미국', '영국', '러시아'], answer: '프랑스', hint: '로즈 제독이 이끄는 함대' },
+        { type: 'choice', diff: 8, q: '일제강점기 의열단 활동 지침서 「조선혁명선언」을 집필한 인물은?', options: ['신채호', '박은식', '안창호', '여운형'], answer: '신채호', hint: '단재 신채호 선생' },
+        { type: 'choice', diff: 9, q: '고려 광종 때 과거제 실시를 건의한 후주 출신 귀화인은?', options: ['쌍기', '최승로', '서희', '윤관'], answer: '쌍기', hint: '958년 광종 9년에 과거제 도입 건의' },
+        { type: 'choice', diff: 9, q: '1907년 헤이그 특사 파견을 구실로 일제가 고종을 강제 퇴위시킨 뒤 체결한 조약은?', options: ['한일신협약(정미7조약)', '을사늑약', '한일의정서', '기유각서'], answer: '한일신협약(정미7조약)', hint: '차관 정치와 군대 해산 규정 포함' },
+        { type: 'choice', diff: 10, q: '조선 세조 때 편찬을 시작해 성종 때 완성 반포한 조선의 기본 법전은?', options: ['경국대전', '속대전', '대전통편', '육전조례'], answer: '경국대전', hint: '이·호·예·병·형·공 6전 체제' }
+      ],
+      people: [
+        { type: 'choice', diff: 1, q: '상대성 이론을 발표한 20세기 최고의 물리학자는?', options: ['아인슈타인', '아이작 뉴턴', '니콜라 테슬라', '스티븐 호킹'], answer: '아인슈타인', hint: 'E=mc² 공식' },
+        { type: 'ox', diff: 1, q: '세종대왕은 집현전 학자들과 함께 훈민정음을 창제했다.', answer: 'O', hint: '조선 제4대 국왕' },
+        { type: 'choice', diff: 1, q: '만유인력의 법칙을 발견한 영국의 과학자는?', options: ['아이작 뉴턴', '갈릴레이', '다윈', '패러데이'], answer: '아이작 뉴턴', hint: '떨어지는 사과 일화' },
+        { type: 'choice', diff: 1, q: '전구를 상용화하고 축음기를 발명해 "발명왕"이라 불린 미국 발명가는?', options: ['토머스 에디슨', '알렉산더 벨', '라이트 형제', '헨리 포드'], answer: '토머스 에디슨', hint: '멘로파크의 마법사' },
+        { type: 'choice', diff: 2, q: '1909년 하얼빈 역에서 이토 히로부미를 처단한 독립운동가는?', options: ['안중근', '윤봉길', '이봉창', '유관순'], answer: '안중근', hint: '단지동맹과 동양평화론' },
+        { type: 'choice', diff: 2, q: '「모나리자」와 「최후의 만찬」을 그린 르네상스 천재 화가는?', options: ['레오나르도 다 빈치', '미켈란젤로', '라파엘로', '반 고흐'], answer: '레오나르도 다 빈치', hint: '이탈리아 만능 천재' },
+        { type: 'short', diff: 2, q: '천안 아우내 장터에서 만세 운동을 주도한 여성 독립운동가는? (3글자)', answers: ['유관순'], hint: '이화학당 학생 출신 열사' },
+        { type: 'choice', diff: 2, q: '최초로 동력 비행기를 조종해 하늘을 나는 데 성공한 미국의 형제는?', options: ['라이트 형제', '그림 형제', '뤼미에르 형제', '카라마조프 형제'], answer: '라이트 형제', hint: '1903년 키티호크 비행 성공' },
+        { type: 'ox', diff: 3, q: '베토벤은 청력을 잃은 뒤에도 교향곡 9번 「합창」을 작곡했다.', answer: 'O', hint: '악성이라 불리는 작곡가' },
+        { type: 'choice', diff: 3, q: '조선 세종 때 측우기, 자격루, 앙부일구 등을 발명한 과학자는?', options: ['장영실', '허준', '정약용', '이천'], answer: '장영실', hint: '노비 출신의 천재 발명가' },
+        { type: 'choice', diff: 3, q: '전화기를 발명하여 통신 혁명을 이끈 스코틀랜드 출신 발명가는?', options: ['알렉산더 그레이엄 벨', '굴리엘모 마르코니', '사무엘 모스', '존 로지 베어드'], answer: '알렉산더 그레이엄 벨', hint: '소리의 크기 단위 데시벨(dB)의 유래' },
+        { type: 'short', diff: 4, q: '「종의 기원」을 저술해 진화론을 발표한 영국의 생물학자는? (성만 2글자)', answers: ['다윈', '찰스다윈', '찰스 다윈'], hint: '갈라파고스 제도 연구' },
+        { type: 'choice', diff: 4, q: '조선 선조 때 왕실 의학을 집대성한 「동의보감」을 편찬한 어의는?', options: ['허준', '이제마', '지석영', '정약용'], answer: '허준', hint: '유네스코 세계기록유산 등재' },
+        { type: 'choice', diff: 4, q: '대한민국 임시정부의 주석을 지내며 「백범일지」를 집필한 독립운동가는?', options: ['김구', '안창호', '이승만', '김규식'], answer: '김구', hint: '호는 백범' },
+        { type: 'choice', diff: 5, q: '노벨 물리학상과 화학상을 모두 수상한 최초의 여성 과학자는?', options: ['마리 퀴리', '로절린드 프랭클린', '리제 마이트너', '제인 구달'], answer: '마리 퀴리', hint: '폴로늄과 라듐 발견' },
+        { type: 'choice', diff: 5, q: '페니실린을 발견하여 항생제 시대를 연 스코틀랜드의 세균학자는?', options: ['알렉산더 플레밍', '루이 파스퇴르', '로베르트 코흐', '에드워드 제너'], answer: '알렉산더 플레밍', hint: '푸른곰팡이 배양 접시에서 발견' },
+        { type: 'ox', diff: 5, q: '갈릴레오 갈릴레이는 지동설을 지지하다 종교 재판에 회부되었다.', answer: 'O', hint: '“그래도 지구는 돈다” 일화' },
+        { type: 'choice', diff: 6, q: '조선 후기 풍속화 「씨름」, 「서당」을 그린 단원의 본명은?', options: ['김홍도', '신윤복', '정선', '장승업'], answer: '김홍도', hint: '호는 단원(檀園)' },
+        { type: 'choice', diff: 6, q: '「대동여지도」를 제작하여 조선 지리학의 정점을 이룬 실학자는?', options: ['김정호', '이중환', '정상기', '신경준'], answer: '김정호', hint: '10리마다 눈금을 표시한 목판본 지도' },
+        { type: 'choice', diff: 7, q: '교류 전기 시스템을 개발하여 에디슨과 전류 전쟁을 벌인 발명가는?', options: ['니콜라 테슬라', '마이클 패러데이', '제임스 와트', '게오르크 옴'], answer: '니콜라 테슬라', hint: '자기력선속 밀도 단위 이름' },
+        { type: 'choice', diff: 7, q: '「백조의 호수」, 「호두까기 인형」을 작곡한 러시아 작곡가는?', options: ['차이콥스키', '라흐마니노프', '스트라빈스키', '프로코피예프'], answer: '차이콥스키', hint: '3대 발레 음악의 거장' },
+        { type: 'short', diff: 8, q: '1932년 상하이 훙커우 공원에서 폭탄 의거를 일으킨 독립운동가는? (3글자)', answers: ['윤봉길'], hint: '매헌' },
+        { type: 'choice', diff: 8, q: '신라 시대에 「왕오천축국전」을 저술한 승려는?', options: ['혜초', '원효', '의상', '자장'], answer: '혜초', hint: '인도 5천축국 순례 기행문' },
+        { type: 'choice', diff: 9, q: '「신곡」을 집필한 이탈리아 르네상스 문학의 선구자는?', options: ['단테', '페트라르카', '보카치오', '마키아벨리'], answer: '단테', hint: '지옥·연옥·천국 편 구성' },
+        { type: 'choice', diff: 10, q: '행성 운동에 관한 세 가지 법칙을 발견해 뉴턴 역학의 토대를 놓은 천문학자는?', options: ['요하네스 케플러', '티코 브라헤', '코페르니쿠스', '에드먼드 핼리'], answer: '요하네스 케플러', hint: '타원 궤도·면적 속도 일정·조화의 법칙' }
+      ],
+      science: [
+        { type: 'ox', diff: 1, q: '빛의 속도는 소리의 속도보다 빠르다.', answer: 'O', hint: '번개가 먼저 보이고 천둥이 들림' },
+        { type: 'choice', diff: 1, q: '지구 대기 중 가장 많은 비율(약 78%)을 차지하는 기체는?', options: ['질소', '산소', '이산화탄소', '아르곤'], answer: '질소', hint: '원소기호 N' },
+        { type: 'choice', diff: 1, q: '물의 화학식은 무엇인가요?', options: ['H₂O', 'CO₂', 'NaCl', 'O₂'], answer: 'H₂O', hint: '수소 2개와 산소 1개' },
+        { type: 'choice', diff: 1, q: '태양계에서 고리가 가장 뚜렷하고 아름다운 행성은?', options: ['토성', '목성', '화성', '금성'], answer: '토성', hint: '얼음과 암석 조각으로 이루어진 고리' },
+        { type: 'choice', diff: 2, q: '태양계 행성 중 가장 크며 대적점이 존재하는 행성은?', options: ['목성', '토성', '천왕성', '화성'], answer: '목성', hint: '영어로 Jupiter' },
+        { type: 'ox', diff: 2, q: '1기압에서 순수한 물은 100°C에서 끓고 0°C에서 언다.', answer: 'O', hint: '섭씨온도의 기준점' },
+        { type: 'choice', diff: 2, q: '사람의 혈액형 ABO식 분류에 포함되지 않는 혈액형은?', options: ['C형', 'A형', 'B형', 'O형'], answer: 'C형', hint: 'A, B, AB, O 네 가지' },
+        { type: 'short', diff: 3, q: '지구가 태양 주위를 1년에 한 바퀴 도는 운동은? (2글자)', answers: ['공전'], hint: '스스로 도는 것은 자전' },
+        { type: 'choice', diff: 3, q: '식물이 빛에너지를 이용해 이산화탄소와 물로 양분을 만드는 작용은?', options: ['광합성', '증산작용', '삼투압', '세포호흡'], answer: '광합성', hint: '엽록체에서 일어남' },
+        { type: 'choice', diff: 3, q: '달이 지구 주위를 한 바퀴 공전하는 데 걸리는 시간은 약 얼마인가요?', options: ['약 27.3일 (약 한 달)', '24시간', '365일', '7일'], answer: '약 27.3일 (약 한 달)', hint: '음력 한 달의 기준' },
+        { type: 'choice', diff: 4, q: '인간의 정상 체세포 1개에 들어있는 염색체 개수는?', options: ['46개', '23개', '44개', '48개'], answer: '46개', hint: '23쌍으로 구성' },
+        { type: 'ox', diff: 4, q: '다이아몬드와 흑연은 모두 탄소(C) 원소만으로 이루어진 동소체이다.', answer: 'O', hint: '결합 구조만 다름' },
+        { type: 'choice', diff: 4, q: '금속 중 상온(실온)에서 유일하게 액체 상태로 존재하는 원소는?', options: ['수은 (Hg)', '납 (Pb)', '주석 (Sn)', '알루미늄 (Al)'], answer: '수은 (Hg)', hint: '과거 온도계에 사용됨' },
+        { type: 'choice', diff: 5, q: '절대영도(0 K)를 섭씨온도(°C)로 환산하면 약 몇 도인가요?', options: ['-273.15°C', '-100°C', '-373.15°C', '-212°C'], answer: '-273.15°C', hint: '영하 273도 부근' },
+        { type: 'choice', diff: 5, q: '혈액 응고에 관여하는 혈액 속 세포 성분은 무엇인가요?', options: ['혈소판', '적혈구', '백혈구', '혈장'], answer: '혈소판', hint: '상처가 났을 때 딱지를 만듦' },
+        { type: 'choice', diff: 5, q: '인체에서 가장 큰 장기이자 해독 작용을 담당하는 기관은?', options: ['간', '위', '폐', '신장'], answer: '간', hint: '침묵의 장기라 불림' },
+        { type: 'choice', diff: 6, q: '원소 기호가 Au이며 원자번호 79번인 귀금속은?', options: ['금', '은', '백금', '구리'], answer: '금', hint: '라틴어 Aurum 유래' },
+        { type: 'choice', diff: 6, q: '소리가 전달될 수 없는 매질 상태는 무엇인가요?', options: ['진공', '공기', '물', '철'], answer: '진공', hint: '우주 공간에서는 소리가 들리지 않음' },
+        { type: 'choice', diff: 7, q: '빛이 프리즘을 통과할 때 굴절률이 가장 커서 가장 많이 꺾이는 색은?', options: ['보라색', '빨간색', '노란색', '초록색'], answer: '보라색', hint: '파장이 가장 짧은 가시광선' },
+        { type: 'short', diff: 8, q: '세포 호흡을 통해 ATP를 생산하는 "세포의 발전소" 소기관은? (5글자)', answers: ['미토콘드리아'], hint: 'ㅁㅌㅋㄷㄹㅇ' },
+        { type: 'choice', diff: 8, q: '산성 용액에 BTB 용액을 떨어뜨렸을 때 나타나는 색깔은?', options: ['노란색', '파란색', '초록색', '붉은색'], answer: '노란색', hint: '산성은 노랑, 중성은 초록, 염기성은 파랑' },
+        { type: 'choice', diff: 9, q: '전류의 세기, 전압, 저항의 관계를 나타낸 물리 법칙은?', options: ['옴의 법칙', '파스칼의 원리', '베르누이 정리', '보일의 법칙'], answer: '옴의 법칙', hint: 'V = I × R' },
+        { type: 'choice', diff: 10, q: '미시 세계 입자의 위치와 운동량을 동시에 정확히 측정할 수 없다는 양자역학 원리는?', options: ['불확정성 원리', '배타 원리', '상보성 원리', '등가 원리'], answer: '불확정성 원리', hint: '하이젠베르크가 제창' }
+      ],
+      general: [
+        { type: 'choice', diff: 1, q: '올림픽 오륜기의 다섯 가지 색에 포함되지 않는 색은?', options: ['보라', '파랑', '노랑', '초록'], answer: '보라', hint: '파랑·노랑·검정·초록·빨강' },
+        { type: 'ox', diff: 1, q: '1년 중 낮의 길이가 가장 긴 절기는 하지(夏至)이다.', answer: 'O', hint: '밤이 가장 긴 날은 동지' },
+        { type: 'choice', diff: 1, q: '1년은 평년 기준으로 총 며칠인가요?', options: ['365일', '360일', '366일', '364일'], answer: '365일', hint: '윤년은 366일' },
+        { type: 'choice', diff: 2, q: '1바이트(Byte)는 몇 비트(Bit)로 구성되어 있나요?', options: ['8비트', '4비트', '16비트', '10비트'], answer: '8비트', hint: '2의 3제곱' },
+        { type: 'ox', diff: 2, q: '문어의 심장은 1개가 아니라 3개이다.', answer: 'O', hint: '아가미 심장 2개 + 온몸 심장 1개' },
+        { type: 'short', diff: 3, q: '국제 표준 모스 부호 응급 구조 신호 알파벳 3글자는?', answers: ['SOS', 'sos'], hint: '··· ――― ···' },
+        { type: 'choice', diff: 3, q: '에스프레소 원액에 뜨거운 물을 부어 희석해 마시는 커피 음료는?', options: ['아메리카노', '카페라떼', '카푸치노', '에스프레소 콘파나'], answer: '아메리카노', hint: '가장 대중적인 블랙 커피' },
+        { type: 'choice', diff: 3, q: '세계 3대 진미(별미)에 해당하지 않는 식재료는?', options: ['랍스터', '캐비아', '푸아그라', '트뤼플(송로버섯)'], answer: '랍스터', hint: '철갑상어알·거위간·송로버섯' },
+        { type: 'choice', diff: 4, q: '현악 4중주 편성에 포함되지 않는 악기는?', options: ['콘트라베이스', '제1바이올린', '비올라', '첼로'], answer: '콘트라베이스', hint: '바이올린2·비올라1·첼로1' },
+        { type: 'ox', diff: 4, q: '타조는 위협을 느끼면 실제로 모래 속에 머리를 파묻고 숨는다.', answer: 'X', hint: '잘못 알려진 속설' },
+        { type: 'choice', diff: 5, q: '물가가 지속적으로 오르고 화폐 가치가 하락하는 경제 현상은?', options: ['인플레이션', '디플레이션', '리세션', '디폴트'], answer: '인플레이션', hint: '통화량 팽창과 연관' },
+        { type: 'choice', diff: 6, q: '체스에서 킹이 공격받으며 어떤 수로도 피할 수 없는 패배 상태는?', options: ['체크메이트', '스테일메이트', '캐슬링', '앙파상'], answer: '체크메이트', hint: '외통수 상태' },
+        { type: 'choice', diff: 6, q: '주식 시장에서 주가가 강세를 보이며 상승하는 장을 상징하는 동물은?', options: ['황소 (Bull)', '곰 (Bear)', '독수리 (Eagle)', '사자 (Lion)'], answer: '황소 (Bull)', hint: '뿔을 위로 치받는 모습에서 유래' },
+        { type: 'choice', diff: 7, q: '유엔(UN)의 5개 상임이사국에 포함되지 않는 나라는?', options: ['독일', '미국', '영국', '프랑스'], answer: '독일', hint: '미·영·프·러·중 5개국' },
+        { type: 'short', diff: 8, q: '박물관·미술관에서 전시 작품을 해설해 주는 전문 안내인은? (3글자)', answers: ['도슨트'], hint: 'ㄷㅅㅌ' },
+        { type: 'choice', diff: 9, q: '국제 통화 기금(IMF) 본부가 위치한 도시는 어디인가요?', options: ['워싱턴 D.C.', '뉴욕', '제네바', '브뤼셀'], answer: '워싱턴 D.C.', hint: '미국 수도' },
+        { type: 'choice', diff: 10, q: '와인병 바닥이 안쪽으로 움푹 파여 있는 부분을 뜻하는 전문 용어는?', options: ['펀트 (Punt)', '코르크', '디캔터', '타닌'], answer: '펀트 (Punt)', hint: '병의 내압 분산과 침전물 고정 역할' }
+      ],
+      geography: [
+        { type: 'choice', diff: 1, q: '세계에서 국토 면적이 가장 넓은 나라는?', options: ['러시아', '캐나다', '미국', '중국'], answer: '러시아', hint: '약 1,710만 km²' },
+        { type: 'ox', diff: 1, q: '일본의 수도는 도쿄(동경)이다.', answer: 'O', hint: '혼슈 관동 지방 위치' },
+        { type: 'choice', diff: 1, q: '피라미드와 스핑크스로 유명한 북아프리카의 나라는?', options: ['이집트', '모로코', '케냐', '남아프리카공화국'], answer: '이집트', hint: '나일강 문명의 발상지' },
+        { type: 'choice', diff: 2, q: '대한민국 남한 지역에서 가장 높은 산은?', options: ['한라산', '지리산', '설악산', '북한산'], answer: '한라산', hint: '제주도 해발 1,947m' },
+        { type: 'short', diff: 2, q: '우리나라 동해 끝에 위치한 천연기념물 제336호 섬은? (2글자)', answers: ['독도'], hint: '울릉도 동남쪽 뱃길 따라 87.4km' },
+        { type: 'choice', diff: 3, q: '호주(오스트레일리아)의 공식 수도는 어디인가요?', options: ['캔버라', '시드니', '멜버른', '퍼스'], answer: '캔버라', hint: '시드니와 멜버른 사이 계획도시' },
+        { type: 'choice', diff: 3, q: '아프리카 대륙 북부에 위치한 세계 최대의 열대 사막은?', options: ['사하라 사막', '고비 사막', '아타카마 사막', '칼라하리 사막'], answer: '사하라 사막', hint: '면적 약 920만 km²' },
+        { type: 'ox', diff: 4, q: '브라질의 공용어는 스페인어가 아니라 포르투갈어이다.', answer: 'O', hint: '남미에서 유일하게 포르투갈어 사용' },
+        { type: 'choice', diff: 5, q: '이탈리아 로마 내부에 있는 세계에서 가장 작은 독립 국가는?', options: ['바티칸 시국', '모나코', '산마리노', '몰타'], answer: '바티칸 시국', hint: '교황청 소재지' },
+        { type: 'choice', diff: 6, q: '세계에서 가장 큰 섬은 어디인가요? (대륙 제외)', options: ['그린란드', '마다가스카르', '보르네오', '아이슬란드'], answer: '그린란드', hint: '덴마크령 자치령' },
+        { type: 'short', diff: 7, q: '페루 안데스 산맥 고산지대에 건설된 잉카 문명 유적지는? (4글자)', answers: ['마추픽추'], hint: 'ㅁㅊㅍㅊ' },
+        { type: 'choice', diff: 8, q: '터키 이스탄불을 사이에 두고 유럽과 아시아를 나누는 해협은?', options: ['보스포루스 해협', '지브롤터 해협', '베링 해협', '호르무즈 해협'], answer: '보스포루스 해협', hint: '흑해와 마르마라해 연결' },
+        { type: 'choice', diff: 9, q: '지구상에서 해수면보다 가장 낮은 육지 지점(약 -430m)이 있는 호수는?', options: ['사해', '바이칼호', '카스피해', '빅토리아호'], answer: '사해', hint: '염도가 매우 높아 몸이 뜸' },
+        { type: 'choice', diff: 10, q: '남아메리카의 내륙국으로 볼리비아와 함께 바다에 접하지 않은 나라는?', options: ['파라과이', '우루과이', '에콰도르', '수리남'], answer: '파라과이', hint: '아순시온이 수도' }
+      ],
+      literature: [
+        { type: 'choice', diff: 1, q: '소설 「어린 왕자」를 집필한 프랑스의 작가는?', options: ['생텍쥐페리', '알베르 카뮈', '빅토르 위고', '모파상'], answer: '생텍쥐페리', hint: '비행사 출신 작가' },
+        { type: 'ox', diff: 1, q: '‘가는 날이 장날’과 뜻이 통하는 사자성어는 ‘오비이락’이다.', answer: 'O', hint: '까마귀 날자 배 떨어진다' },
+        { type: 'choice', diff: 2, q: '다음 중 표준어 맞춤법이 올바른 표기는?', options: ['며칠', '몇일', '몆일', '며츨'], answer: '며칠', hint: '소리 나는 대로 표기' },
+        { type: 'ox', diff: 2, q: '‘금상첨화’는 좋은 일 위에 또 좋은 일이 더해짐을 뜻한다.', answer: 'O', hint: '비단 위에 꽃을 더함' },
+        { type: 'short', diff: 3, q: '‘서시’, ‘별 헤는 밤’을 쓴 저항 시인의 이름은? (3글자)', answers: ['윤동주'], hint: '하늘과 바람과 별과 시' },
+        { type: 'choice', diff: 3, q: '다음 중 올바른 한글 맞춤법 표기는 무엇인가요?', options: ['설거지', '설겆이', '설거지이', '설것지'], answer: '설거지', hint: '‘설겆이’는 잘못된 표기' },
+        { type: 'choice', diff: 4, q: '셰익스피어 4대 비극에 속하지 않는 작품은?', options: ['로미오와 줄리엣', '햄릿', '오셀로', '맥베스'], answer: '로미오와 줄리엣', hint: '햄릿·오셀로·리어왕·맥베스' },
+        { type: 'choice', diff: 5, q: '‘말이 조금도 이치에 맞지 않고 모순됨’을 뜻하는 사자성어는?', options: ['어불성설', '동문서답', '자승자박', '마이동풍'], answer: '어불성설', hint: '語不成說' },
+        { type: 'choice', diff: 6, q: '시 「진달래꽃」을 지은 한국의 대표 서정 시인은?', options: ['김소월', '윤동주', '한용운', '정지용'], answer: '김소월', hint: '영변에 약산 진달래꽃' },
+        { type: 'short', diff: 7, q: '최초의 한글 소설 「홍길동전」을 지은 조선 중기 문신은? (2글자)', answers: ['허균'], hint: 'ㅎㄱ' },
+        { type: 'choice', diff: 8, q: '일제강점기 시집 「님의 침묵」을 발표한 승려이자 독립운동가는?', options: ['한용운', '이육사', '윤동주', '이상'], answer: '한용운', hint: '호는 만해(萬海)' },
+        { type: 'choice', diff: 9, q: '「죄와 벌」, 「카라마조프 가의 형제들」을 쓴 러시아 대문호는?', options: ['도스토옙스키', '톨스토이', '체호프', '푸시킨'], answer: '도스토옙스키', hint: '19세기 러시아 심리주의 거장' },
+        { type: 'choice', diff: 10, q: '“모든 행복한 가정은 서로 닮았지만, 불행한 가정은 제각기 나름으로 불행하다”로 시작하는 소설은?', options: ['안나 카레니나', '전쟁과 평화', '부활', '이반 일리치의 죽음'], answer: '안나 카레니나', hint: '레프 톨스토이의 장편소설' }
+      ],
+      art: [
+        { type: 'choice', diff: 1, q: '피아노 건반 한 옥타브에는 흰 건반이 몇 개 있나요?', options: ['7개', '5개', '8개', '12개'], answer: '7개', hint: '도레미파솔라시' },
+        { type: 'ox', diff: 1, q: '모차르트와 베토벤은 모두 클래식 음악의 거장이다.', answer: 'O', hint: '고전파 음악 대표 작곡가' },
+        { type: 'short', diff: 2, q: '그림의 3원색은 빨강, 파랑, 그리고 무슨 색인가요? (2글자)', answers: ['노랑', '노란색'], hint: '빛의 3원색은 빨강·초록·파랑' },
+        { type: 'choice', diff: 2, q: '「별이 빛나는 밤」, 「해바라기」를 그린 네덜란드 후기 인상파 화가는?', options: ['빈센트 반 고흐', '클로드 모네', '파블로 피카소', '폴 세잔'], answer: '빈센트 반 고흐', hint: '귀를 자른 자화상' },
+        { type: 'choice', diff: 3, q: '우리나라 전통 국악기 중 12줄로 이루어진 현악기는?', options: ['가야금', '거문고', '해금', '아쟁'], answer: '가야금', hint: '우륵이 개량한 악기' },
+        { type: 'ox', diff: 4, q: '사물놀이의 네 가지 악기는 꽹과리, 징, 장구, 북이다.', answer: 'O', hint: '천둥·바람·비·구름을 상징' },
+        { type: 'choice', diff: 5, q: '스페인 내전의 비극을 그린 피카소의 대표적 입체파 대작은?', options: ['게르니카', '아비뇽의 처녀들', '절규', '기억의 지속'], answer: '게르니카', hint: '폭격당한 스페인 도시 이름' },
+        { type: 'short', diff: 6, q: '노르웨이 화가 뭉크가 다리 위에서 귀를 막고 비명 지르는 모습을 그린 대표작은? (2글자)', answers: ['절규'], hint: 'ㅈㄱ' },
+        { type: 'choice', diff: 7, q: '음악의 아버지라 불리며 「G선상의 아리아」를 작곡한 바로크 작곡가는?', options: ['바흐', '헨델', '비발디', '하이든'], answer: '바흐', hint: '요한 제바스티안 바흐' },
+        { type: 'choice', diff: 8, q: '녹아내리는 시계들이 등장하는 초현실주의 작품 「기억의 지속」의 화가는?', options: ['살바도르 달리', '르네 마그리트', '앙리 마티스', '뭉크'], answer: '살바도르 달리', hint: '독특한 콧수염의 스페인 화가' },
+        { type: 'choice', diff: 9, q: '「볼레로」와 「죽은 왕녀를 위한 파반느」를 작곡한 프랑스 인상주의 작곡가는?', options: ['모리스 라벨', '클로드 드뷔시', '에릭 사티', '카미유 생상스'], answer: '모리스 라벨', hint: '관현악의 마술사로 불림' },
+        { type: 'choice', diff: 10, q: '로마 시스티나 성당 천장화 「천지창조」와 제단화 「최후의 심판」을 그린 거장은?', options: ['미켈란젤로', '라파엘로', '보티첼리', '티치아노'], answer: '미켈란젤로', hint: '다비드상과 피에타 조각가' }
+      ],
+      sports: [
+        { type: 'choice', diff: 1, q: '월드컵 축구 경기에서 한 팀당 경기장에 출전하는 선수는 몇 명인가요?', options: ['11명', '9명', '10명', '12명'], answer: '11명', hint: '골키퍼 1명 + 필드플레이어 10명' },
+        { type: 'ox', diff: 1, q: '농구 경기에서 자유투 1골은 1점으로 인정된다.', answer: 'O', hint: '일반 슛은 2점, 3점 라인 밖은 3점' },
+        { type: 'choice', diff: 2, q: '야구에서 주자가 만루인 상태에서 타자가 홈런을 치면 몇 득점이 되나요?', options: ['4점', '3점', '5점', '2점'], answer: '4점', hint: '주자 3명 + 타자 1명' },
+        { type: 'ox', diff: 2, q: '태권도는 올림픽 정식 종목으로 채택되어 있다.', answer: 'O', hint: '2000년 시드니 올림픽부터 정식 종목' },
+        { type: 'short', diff: 3, q: '축구에서 한 선수가 한 경기에서 3골을 기록하는 것을 무엇이라 하나요? (4글자)', answers: ['해트트릭', '헤트트릭'], hint: 'ㅎㅌㅌㄹ' },
+        { type: 'choice', diff: 4, q: '마라톤 풀코스의 공식 거리는 몇 km인가요?', options: ['42.195km', '40.195km', '42.5km', '41.195km'], answer: '42.195km', hint: '1908년 런던 올림픽에서 확정' },
+        { type: 'choice', diff: 5, q: '볼링에서 10개의 핀을 첫 번째 투구로 모두 쓰러뜨리는 것을 무엇이라 하나요?', options: ['스트라이크', '스페어', '터키', '거터'], answer: '스트라이크', hint: 'X 표시로 기록' },
+        { type: 'choice', diff: 6, q: '골프에서 기준 타수(Par)보다 2타 적게 홀인하는 용어는?', options: ['이글', '버디', '알바트로스', '보기'], answer: '이글', hint: '1타 적으면 버디, 2타 적으면?' },
+        { type: 'short', diff: 7, q: '1988년 제24회 하계 올림픽이 개최된 대한민국의 도시는? (2글자)', answers: ['서울'], hint: '굴렁쇠 소년' },
+        { type: 'choice', diff: 8, q: '테니스 4대 메이저 대회(그랜드슬램)에 속하지 않는 대회는?', options: ['상하이 오픈', '윔블던', 'US 오픈', '롤랑가로스(프랑스 오픈)'], answer: '상하이 오픈', hint: '호주·프랑스·윔블던·US 오픈' },
+        { type: 'ox', diff: 9, q: '배드민턴에서 셔틀콕의 깃털 개수는 공식적으로 16개이다.', answer: 'O', hint: '거위나 오리 깃털 16개로 제작' },
+        { type: 'choice', diff: 10, q: '근대 올림픽 창시자 쿠베르탱 남작이 제창한 올림픽 표어(모토)에 없는 단어는?', options: ['더 아름답게', '더 빠르게', '더 높이', '더 힘차게'], answer: '더 아름답게', hint: 'Citius, Altius, Fortius (+ Communiter)' }
+      ],
+      tech: [
+        { type: 'choice', diff: 1, q: '컴퓨터의 두뇌 역할을 하며 연산과 제어를 담당하는 핵심 부품은?', options: ['CPU', 'RAM', 'SSD', 'GPU'], answer: 'CPU', hint: '중앙처리장치' },
+        { type: 'short', diff: 1, q: '인공지능(Artificial Intelligence)을 줄여서 부르는 영어 약자 두 글자는?', answers: ['AI', 'ai'], hint: '에이아이' },
+        { type: 'choice', diff: 2, q: '스마트폰 등에서 근거리 무선 통신으로 기기를 연결하는 기술은?', options: ['블루투스', '이더넷', '광케이블', 'HDMI'], answer: '블루투스', hint: '파란 이빨이라는 뜻의 덴마크 왕 유래' },
+        { type: 'choice', diff: 3, q: '전원을 끄면 저장된 데이터가 모두 지워지는 휘발성 주기억장치는?', options: ['RAM', 'SSD', 'HDD', 'USB'], answer: 'RAM', hint: 'Random Access Memory' },
+        { type: 'choice', diff: 4, q: '웹사이트 주소 맨 앞에 붙는 HTTPS에서 마지막 S가 의미하는 단어는?', options: ['Secure (보안)', 'Speed (속도)', 'System (시스템)', 'Server (서버)'], answer: 'Secure (보안)', hint: '암호화 통신을 뜻함' },
+        { type: 'choice', diff: 5, q: '컴퓨터 내부에서 정보를 처리할 때 사용하는 진법 체계는?', options: ['2진법', '10진법', '8진법', '60진법'], answer: '2진법', hint: '0과 1 두 숫자로만 표현' },
+        { type: 'choice', diff: 6, q: '오픈소스 운영체제 리눅스(Linux)의 마스코트 동물은 무엇인가요?', options: ['펭귄 (턱스)', '여우', '문어', '카멜레온'], answer: '펭귄 (턱스)', hint: '리누스 토르발스가 좋아한 동물' },
+        { type: 'short', diff: 7, q: '웹 브라우저에서 요청한 페이지를 찾을 수 없을 때 뜨는 HTTP 상태 코드 숫자는? (3자리)', answers: ['404'], hint: '404 Not Found' },
+        { type: 'choice', diff: 8, q: '블록체인 기술을 기반으로 2009년 탄생한 최초의 암호화폐는?', options: ['비트코인', '이더리움', '리플', '도지코인'], answer: '비트코인', hint: '사토시 나카모토 백서' },
+        { type: 'choice', diff: 9, q: '관계형 데이터베이스(RDB)에서 데이터를 조회·조작하기 위해 사용하는 표준 언어는?', options: ['SQL', 'CSS', 'JSON', 'XML'], answer: 'SQL', hint: 'Structured Query Language' },
+        { type: 'choice', diff: 10, q: '공개키와 개인키 한 쌍을 사용하여 암호화와 복호화를 수행하는 비대칭키 암호 방식은?', options: ['RSA 암호', '시저 암호', '에니그마', '모스 부호'], answer: 'RSA 암호', hint: '큰 소수의 소인수분해 난이도 기반' }
+      ],
+      nature: [
+        { type: 'choice', diff: 1, q: '지구상에 현존하는 동물 중 몸집이 가장 큰 포유류는?', options: ['대왕고래(흰수염고래)', '아프리카코끼리', '향유고래', '기린'], answer: '대왕고래(흰수염고래)', hint: '몸길이 최대 30m 달함' },
+        { type: 'ox', diff: 1, q: '고래는 물속에 살지만 아가미가 아닌 폐로 호흡하는 포유류이다.', answer: 'O', hint: '숨구멍으로 주기적으로 숨을 쉼' },
+        { type: 'short', diff: 2, q: '식물의 잎이 초록색을 띠게 만드는 광합성 색소의 이름은? (3글자)', answers: ['엽록소'], hint: 'ㅇㄹㅅ' },
+        { type: 'choice', diff: 3, q: '새끼를 낳지 않고 알을 낳는 특이한 포유류(단공류)는?', options: ['오리너구리', '캥거루', '코알라', '수달'], answer: '오리너구리', hint: '호주에 서식하며 오리 부리를 가짐' },
+        { type: 'choice', diff: 4, q: '식물이 뿌리로 흡수한 물을 잎의 기공을 통해 수증기로 내보내는 현상은?', options: ['증산 작용', '광합성', '발효', '소화 작용'], answer: '증산 작용', hint: '식물의 체온 조절과 물 상승 원동력' },
+        { type: 'choice', diff: 5, q: '양서류에 속하지 않고 파충류에 속하는 동물은 무엇인가요?', options: ['거북이', '개구리', '도롱뇽', '두꺼비'], answer: '거북이', hint: '단단한 등딱지와 비늘 피부' },
+        { type: 'short', diff: 6, q: '육상 동물 중 가장 빠른 속도로 달릴 수 있는 고양잇과 맹수는? (2글자)', answers: ['치타'], hint: '시속 100km 이상 질주' },
+        { type: 'choice', diff: 7, q: '바다에 사는 포유류로, 배 위에 조개를 올려놓고 돌로 깨 먹는 동물은?', options: ['해달', '물개', '바다표범', '듀공'], answer: '해달', hint: '도구를 사용하는 해양 포유류' },
+        { type: 'ox', diff: 8, q: '거미는 다리가 6개이므로 곤충강에 속한다.', answer: 'X', hint: '거미는 다리가 8개인 거미강(절지동물)' },
+        { type: 'choice', diff: 9, q: '공룡이 번성했던 지질 시대는 언제인가요?', options: ['중생대', '고생대', '신생대', '선캄브리아 시대'], answer: '중생대', hint: '트라이아스기·쥐라기·백악기' },
+        { type: 'choice', diff: 10, q: '남극의 황제펭귄이 알을 품는 방식에 대한 설명으로 옳은 것은?', options: ['수컷이 발등 위에 알을 올리고 배 주름으로 덮어 품는다', '암컷이 얼음 굴을 파고 혼자 품는다', '암수가 1시간마다 교대하며 땅속에 묻는다', '바다표범의 둥지에 탁란한다'], answer: '수컷이 발등 위에 알을 올리고 배 주름으로 덮어 품는다', hint: '혹한의 남극 겨울 동안 수컷이 먹지도 않고 버팀' }
+      ]
+    };
+
+    const FACT_SHEETS = {
+      history: [
+        ['고구려 건국 시조', '동명성왕 주몽', 1, 'person'], ['백제 건국 시조', '온조왕', 1, 'person'], ['신라 건국 시조', '박혁거세', 1, 'person'],
+        ['고려 건국 시조', '태조 왕건', 1, 'person'], ['조선 건국 시조', '태조 이성계', 1, 'person'], ['발해 건국 시조', '대조영', 2, 'person'],
+        ['가야 연맹의 맹주 금관가야 시조', '김수로왕', 2, 'person'], ['후백제 건국 인물', '견훤', 2, 'person'], ['후고구려(태봉) 건국 인물', '궁예', 2, 'person'],
+        ['고구려 전성기를 이끈 정복 군주', '광개토대왕', 1, 'person'], ['고구려 평양 천도 및 남진 정책 왕', '장수왕', 2, 'person'],
+        ['백제 전성기 근초고왕의 주요 업적', '마한 통합 및 평양성 공격', 4, 'policy'], ['백제 사비 천도 및 중흥 추진 왕', '성왕', 4, 'person'],
+        ['신라 지증왕 때 국호 확정 연도', '503년', 5, 'year'], ['신라 진흥왕 때 한강 유역 차지 시기', '6세기 중엽', 4, 'year'],
+        ['신라 문무왕 때 삼국 통일 완수 연도', '676년', 3, 'year'], ['신라 원효대사가 주장한 핵심 사상', '화쟁 사상과 일심 사상', 6, 'policy'],
+        ['신라 의상대사가 창시한 불교 종파', '해동 화엄종', 6, 'policy'], ['통일신라 장보고가 완도에 설치한 군진', '청해진', 3, 'place'],
+        ['통일신라 최치원이 진성여왕에게 올린 개혁안', '시무 10여조', 6, 'doc'], ['고려 태조 왕건이 후대 왕들에게 남긴 유훈', '훈요 10조', 3, 'doc'],
+        ['고려 광종이 시행한 노비안검법의 목적', '호족 세력 약화 및 왕권 강화', 4, 'policy'], ['고려 성종 때 최승로가 올린 유교 정치 개혁안', '시무 28조', 5, 'doc'],
+        ['고려 시대 화폐 유통을 위해 주조한 은병의 별칭', '활구', 7, 'term'], ['고려 무신정변이 발생한 연도', '1170년', 5, 'year'],
+        ['고려 최씨 무신정권의 최고 권력 기구', '교정도감', 6, 'org'], ['고려 삼별초가 대몽 항쟁을 이어간 최종 근거지', '제주도 (항파두리)', 5, 'place'],
+        ['고려 공민왕이 철령 이북 땅을 수복한 지역', '쌍성총관부', 6, 'place'], ['고려 말 위화도 회군을 단행한 인물', '이성계', 2, 'person'],
+        ['조선 세종 때 4군 6진을 개척한 대표 장군', '김종서와 최윤덕', 4, 'person'], ['조선 세조 때 폐지한 왕실 학술 연구 기관', '집현전', 3, 'org'],
+        ['조선 성종 때 성현 등이 편찬한 음악 백과사전', '악학궤범', 7, 'doc'], ['조선 중종 때 조광조가 실시한 관리 추천 제도', '현량과', 7, 'policy'],
+        ['조선 선조 때 붕당이 처음 형성된 계기', '이조전랑 임명 문제', 6, 'event'], ['임진왜란 최초의 승전 해전', '옥포 해전', 4, 'battle'],
+        ['임진왜란 진주성 1차 전투를 승리로 이끈 목사', '김시민', 4, 'person'], ['조선 광해군 때 명과 후금 사이에서 펼친 외교', '중립 외교', 3, 'policy'],
+        ['조선 효종 때 추진한 청나라 정벌 계획', '북벌 운동', 4, 'policy'], ['조선 영조가 탕평의 의지를 담아 성균관에 세운 비석', '탕평비', 5, 'artifact'],
+        ['조선 정조가 화성 건설과 함께 육성한 친위 부대', '장용영', 5, 'org'], ['조선 후기 상평통보가 전국적으로 유통된 시기', '숙종 때 (17세기 후반)', 6, 'year'],
+        ['1811년 평안도 지역 차별에 항거해 일어난 농민 봉기', '홍경래의 난', 5, 'event'], ['1862년 진주에서 시작되어 전국으로 확산된 농민 항쟁', '임술 농민 봉기', 6, 'event'],
+        ['흥선대원군이 비변사를 폐지하고 부활시킨 최고 정무 기구', '의정부', 5, 'org'], ['흥선대원군이 통상 수교 거부 의지를 알리기 위해 세운 비석', '척화비', 2, 'artifact'],
+        ['1876년 조선이 외국과 맺은 최초의 근대적 불평등 조약', '강화도 조약 (조일수호조규)', 3, 'doc'], ['1882년 구식 군인 차별에 반발해 일어난 정변', '임오군란', 4, 'event'],
+        ['1884년 김옥균 등 급진 개화파가 일으킨 근대화 정변', '갑신정변', 3, 'event'], ['1894년 전봉준을 중심으로 반봉건·반외세를 외친 운동', '동학 농민 운동', 2, 'event'],
+        ['1895년 을미사변 이후 단행된 개혁의 주요 내용', '단발령과 태양력 사용', 5, 'policy'], ['1896년 서재필 등이 창간한 최초의 민간 한글 신문', '독립신문', 3, 'doc'],
+        ['1898년 독립협회가 종로에서 개최한 근대적 민중 집회', '만민공동회', 4, 'event'], ['1905년 일제가 대한제국의 외교권을 강탈한 조약', '을사늑약', 2, 'doc'],
+        ['1907년 고종이 을사늑약의 부당함을 알리기 위해 파견한 사절단', '헤이그 특사', 3, 'event'], ['1907년 대구에서 시작된 국채 보상 운동의 목적', '일본에 진 빚을 갚아 국권 수호', 4, 'policy'],
+        ['1919년 4월 중국 상하이에서 수립된 통일 정부', '대한민국 임시 정부', 2, 'org'], ['1920년 홍범도 장군이 이끈 독립군이 일본군을 대파한 전투', '봉오동 전투', 3, 'battle'],
+        ['1920년 김좌진 장군의 북로군정서가 대승을 거둔 전투', '청산리 대첩', 3, 'battle'], ['1926년 순종의 인산일을 계기로 일어난 만세 운동', '6·10 만세 운동', 5, 'event'],
+        ['1927년 비타협적 민족주의자와 사회주의자가 합작한 최대 항일 단체', '신간회', 5, 'org'], ['1929년 일제강점기 3·1 운동 이후 최대 규모의 학생 항일 운동', '광주 학생 항일 운동', 4, 'event'],
+        ['1940년 대한민국 임시 정부가 충칭에서 창설한 정규 군대', '한국광복군', 3, 'org'], ['1945년 8월 15일 광복 직후 여운형 등이 조직한 건국 준비 단체', '조선건국준비위원회', 6, 'org'],
+        ['1948년 5월 10일 치러진 우리나라 최초의 민주적 총선거', '5·10 총선거 (제헌 국회 구성)', 4, 'event'], ['1960년 3·15 부정선거에 항거해 일어난 민주화 운동', '4·19 혁명', 2, 'event'],
+        ['1980년 5월 광주 시민들이 신군부 독재에 맞서 싸운 민주화 운동', '5·18 민주화 운동', 2, 'event'], ['1987년 대통령 직선제 개헌을 이끌어낸 범국민적 민주화 항쟁', '6월 민주 항쟁', 3, 'event'],
+        ['2000년 분단 이후 최초로 평양에서 열린 남북 정상 회담의 선언', '6·15 남북 공동선언', 4, 'doc'], ['고대 메소포타미아 문명의 바빌로니아 왕국이 편찬한 성문법전', '함무라비 법전', 3, 'doc'],
+        ['고대 그리스 아테네에서 도편추방제를 정비하고 민주주의를 발전시킨 인물', '클레이스테네스', 7, 'person'], ['로마 제국의 초대 황제 칭호를 받은 옥타비아누스의 존호', '아우구스투스', 5, 'person'],
+        ['중국 진시황이 사상 통제를 위해 유학자들을 탄압한 사건', '분서갱유', 3, 'event'], ['중국 한나라 무제 때 비단길 개척의 계기를 마련한 사신', '장건', 6, 'person'],
+        ['1215년 영국 귀족들이 존 왕에게 승인받은 인권 헌장', '마그나 카르타 (대헌장)', 5, 'doc'], ['1492년 에스파냐의 후원으로 서쪽으로 항해해 아메리카 대륙에 도달한 탐험가', '콜럼버스', 2, 'person'],
+        ['1517년 면벌부 판매를 비판하며 95개조 반박문을 발표한 종교개혁가', '마르틴 루터', 3, 'person'], ['1776년 미국 독립 전쟁 중 토머스 제퍼슨이 기초한 문서', '미국 독립선언서', 4, 'doc'],
+        ['1789년 프랑스 혁명의 발단이 된 파리 감옥 습격 사건', '바스티유 감옥 습격', 3, 'event'], ['1863년 미국 남북전쟁 중 링컨 대통령이 발표한 선언', '노예 해방 선언', 2, 'doc'],
+        ['1914년 제1차 세계대전의 직접적 도화선이 된 사건', '사라예보 사건', 4, 'event']
+      ],
+      people: [
+        ['고구려 안시성 전투에서 당 태종의 대군을 막아낸 성주', '양만춘', 3, 'kr_hist'], ['고려 말 선죽교에서 피살된 충신이자 성리학자', '정몽주', 2, 'kr_hist'],
+        ['고려 말 요동 정벌을 추진하다 위화도에서 체포된 명장', '최영', 2, 'kr_hist'], ['조선 세종 때 집현전 학자로 훈민정음 창제에 핵심 역할을 한 인물', '성삼문과 신숙주', 4, 'kr_hist'],
+        ['조선 세조 때 왕위 찬탈에 반대하다 처형된 사육신의 대표 인물', '성삼문', 4, 'kr_hist'], ['조선 선조 때 10만 양병설을 주장한 성리학자', '율곡 이이', 3, 'kr_hist'],
+        ['조선 임진왜란 때 진주성에서 왜장을 껴안고 남강에 투신한 의기', '논개', 2, 'kr_hist'], ['조선 광해군 때 허균과 함께 서얼 차별 철폐를 외친 실학 선구자', '이수광', 7, 'kr_hist'],
+        ['조선 숙종 때 울릉도와 독도를 지켜낸 동래 출신 어부', '안용복', 3, 'kr_hist'], ['조선 정조 때 「북학의」를 저술해 청나라 문물 수용을 주장한 실학자', '박제가', 5, 'kr_hist'],
+        ['조선 순조 때 「자산어보」를 집필해 흑산도 어류를 기록한 실학자', '정약전', 5, 'kr_hist'], ['조선 말기 천주교 박해 속에서도 최초의 한국인 사제가 된 인물', '김대건 신부', 3, 'kr_hist'],
+        ['구한말 을사늑약에 항거해 자결한 시종무관장', '민영환', 4, 'kr_hist'], ['일제강점기 「조선상고사」를 집필한 민족주의 역사학자', '신채호', 4, 'kr_hist'],
+        ['일제강점기 「한국통사」를 저술하고 임시정부 2대 대통령을 지낸 인물', '박은식', 5, 'kr_hist'], ['일제강점기 한글 연구와 보급에 평생을 바친 국어학자', '주시경', 3, 'kr_hist'],
+        ['일제강점기 어린이날을 제정하고 잡지 「어린이」를 창간한 인물', '방정환', 1, 'kr_hist'], ['일제강점기 상록수 운동을 펼친 농촌 계몽 소설가', '심훈', 5, 'writer'],
+        ['한국 현대 물리학의 선구자로 입자물리학 발전에 기여한 과학자', '이휘소', 6, 'scientist'], ['세계 최초로 유전 법칙(우열·분리·독립의 법칙)을 발견한 수도사', '그레고어 멘델', 3, 'scientist'],
+        ['탄저병 백신과 광견병 백신을 개발한 프랑스의 미생물학자', '루이 파스퇴르', 3, 'scientist'], ['종두법을 개발하여 천연두 퇴치에 결정적 공헌을 한 영국 의사', '에드워드 제너', 4, 'scientist'],
+        ['전자기 유도 현상을 발견해 발전기의 원리를 규명한 영국 과학자', '마이클 패러데이', 4, 'scientist'], ['원소 주기율표를 최초로 체계화하여 발표한 러시아 화학자', '멘델레예프', 3, 'scientist'],
+        ['X선을 발견하여 제1회 노벨 물리학상을 수상한 독일 물리학자', '빌헬름 뢴트겐', 4, 'scientist'], ['전자를 최초로 발견하고 원자 모형을 제안한 영국 물리학자', '조지프 존 톰슨', 6, 'scientist'],
+        ['양자역학의 기초인 불확정성 원리를 발표한 독일 물리학자', '베르너 하이젠베르크', 7, 'scientist'], ['블랙홀에서 방출되는 호킹 복사를 이론적으로 예측한 천체물리학자', '스티븐 호킹', 2, 'scientist'],
+        ['최초의 컴퓨터 프로그래머로 불리는 영국의 여성 수학자', '에이다 러브레이스', 6, 'tech_p'], ['현대의 컴퓨터 과학과 인공지능의 아버지로 불리는 영국 수학자', '앨런 튜링', 4, 'tech_p'],
+        ['월드 와이드 웹(WWW)을 고안하여 인터넷 대중화를 이끈 컴퓨터 과학자', '팀 버너스리', 5, 'tech_p'], ['애플(Apple)을 공동 창업하고 아이폰을 선보인 혁신가', '스티브 잡스', 1, 'tech_p'],
+        ['마이크로소프트(Microsoft)를 창업한 세계적인 IT 기업가', '빌 게이츠', 1, 'tech_p'], ['테슬라와 스페이스X를 이끄는 현대의 기업가', '일론 머스크', 1, 'tech_p'],
+        ['고대 그리스 철학자로 "너 자신을 알라"는 격언으로 유명한 현자', '소크라테스', 1, 'thinker'], ['소크라테스의 제자이자 「국가론」과 이데아론을 설파한 철학자', '플라톤', 2, 'thinker'],
+        ['플라톤의 제자이자 알렉산드로스 대왕의 스승이었던 고대 철학자', '아리스토텔레스', 2, 'thinker'], ['「순수이성비판」을 저술한 독일 관념론 철학의 거장', '임마누엘 칸트', 5, 'thinker'],
+        ['“신은 죽었다”라는 선언과 초인 사상을 제시한 독일 철학자', '프리드리히 니체', 4, 'thinker'], ['「국부론」을 저술해 보이지 않는 손과 자유시장경제를 강조한 경제학자', '애덤 스미스', 3, 'thinker'],
+        ['「자본론」을 집필해 자본주의 모순을 분석한 독일 사상가', '카를 마르크스', 4, 'thinker'], ['「군주론」을 저술해 현실주의 정치철학을 제시한 피렌체 사상가', '니콜로 마키아벨리', 4, 'thinker'],
+        ['인도의 비폭력 불복종 독립 운동을 이끈 "마하트마"', '모한다스 간디', 1, 'leader'], ['남아프리카공화국 흑인 인권 운동을 이끌고 최초의 흑인 대통령이 된 인물', '넬슨 만델라', 2, 'leader'],
+        ['“나에게는 꿈이 있습니다(I Have a Dream)” 연설로 유명한 미국 인권운동가', '마틴 루터 킹', 2, 'leader'], ['발칸 반도의 빈민을 돌보며 노벨 평화상을 받은 수녀', '마더 테레사', 1, 'leader'],
+        ['야전 병원의 위생을 혁신해 "등불을 든 여인"이라 불린 간호사', '플로렌스 나이팅게일', 1, 'leader'], ['미국 최초의 대통령으로 독립전쟁 총사령관을 지낸 인물', '조지 워싱턴', 1, 'leader'],
+        ['게티즈버그 연설에서 "국민의, 국민에 의한, 국민을 위한 정치"를 외친 대통령', '에이브러햄 링컨', 1, 'leader'], ['제2차 세계대전 당시 영국을 이끈 총리이자 노벨문학상 수상자', '윈스턴 처칠', 3, 'leader'],
+        ['영화 「모던 타임즈」와 「위대한 독재자」로 유명한 무성영화 희극왕', '찰리 채플린', 2, 'creator'], ['미키 마우스와 디즈니랜드를 탄생시킨 애니메이션 거장', '월트 디즈니', 1, 'creator'],
+        ['「해리 포터」 시리즈를 집필한 영국의 판타지 소설가', 'J.K. 롤링', 1, 'writer'], ['「반지의 제왕」을 집필해 현대 하이 판타지의 기틀을 세운 작가', 'J.R.R. 톨킨', 3, 'writer'],
+        ['탐정 셜록 홈즈 시리즈를 창조한 영국의 추리 소설가', '아서 코난 도일', 2, 'writer'], ['「오리엔트 특급 살인」을 쓴 추리 소설의 여왕', '애거사 크리스티', 3, 'writer'],
+        ['「파우스트」와 「젊은 베르테르의 슬픔」을 쓴 독일 대문호', '요한 볼프강 폰 괴테', 3, 'writer'], ['「레 미제라블」과 「노트르담 드 파리」를 쓴 프랑스 문호', '빅토르 위고', 3, 'writer'],
+        ['「이방인」과 「페스트」를 집필한 프랑스 노벨문학상 수상 작가', '알베르 카뮈', 4, 'writer'], ['「데미안」과 「수레바퀴 아래서」를 쓴 독일 작가', '헤르만 헤세', 3, 'writer'],
+        ['「백년 동안의 고독」을 쓴 콜롬비아 마술적 사실주의 거장', '가브리엘 가르시아 마르케스', 6, 'writer'], ['「노르웨이의 숲」과 「1Q84」를 집필한 현대 일본 대표 소설가', '무라카미 하루키', 3, 'writer'],
+        ['몽골 제국을 건설하고 유라시아 대륙을 정복한 대칸', '칭기즈 칸', 1, 'leader'], ['원나라 쿠빌라이 칸을 섬기며 「동방견문록」을 남긴 베네치아 상인', '마르코 폴로', 2, 'explorer'],
+        ['조선 시대 대표적 암행어사 인물', '박문수', 2, 'kr_hist'], ['임진왜란 때 의병을 일으킨 "홍의장군"', '곽재우', 3, 'kr_hist'],
+        ['최초로 우주 비행에 성공한 소련의 우주비행사', '유리 가가린', 3, 'explorer'], ['인류 최초로 달 표면에 발을 디딘 아폴로 11호 선장', '닐 암스트롱', 1, 'explorer'],
+        ['침팬지 연구에 평생을 바친 영국의 동물행동학자', '제인 구달', 3, 'scientist'], ['「침묵의 봄」을 저술해 환경 운동의 불씨를 지핀 해양생물학자', '레이철 카슨', 5, 'scientist']
+      ],
+      science: [
+        ['원자번호 1번으로 우주에서 가장 풍부한 원소', '수소 (H)', 1, 'element'], ['원자번호 2번으로 풍선이나 비행선에 쓰이는 불활성 기체', '헬륨 (He)', 1, 'element'],
+        ['원자번호 6번으로 모든 유기 화합물의 뼈대가 되는 원소', '탄소 (C)', 2, 'element'], ['원자번호 8번으로 생물의 호흡과 연소에 필수적인 기체', '산소 (O)', 1, 'element'],
+        ['원자번호 11번으로 물과 격렬히 반응하는 알칼리 금속', '나트륨 (Na)', 3, 'element'], ['원자번호 17번으로 수돗물 소독 등에 쓰이는 할로젠 원소', '염소 (Cl)', 3, 'element'],
+        ['원자번호 26번으로 지구의 핵을 구성하는 대표적 강자성 금속', '철 (Fe)', 2, 'element'], ['원자번호 47번으로 전기 전도도가 가장 뛰어난 귀금속', '은 (Ag)', 4, 'element'],
+        ['빛이 물이나 유리 등 다른 매질로 들어갈 때 진행 방향이 꺾이는 현상', '빛의 굴절', 2, 'phenom'], ['빛이 거울 면에 부딪혀 되돌아 나오는 현상', '빛의 반사', 1, 'phenom'],
+        ['소리(음파)가 장애물에 부딪혀 되돌아오는 현상', '메아리 (음파의 반사)', 1, 'phenom'], ['물체가 진동하는 횟수를 나타내는 진동수의 국제 단위', '헤르츠 (Hz)', 3, 'unit'],
+        ['힘의 크기를 나타내는 국제 표준 단위', '뉴턴 (N)', 2, 'unit'], ['에너지와 일의 크기를 나타내는 국제 표준 단위', '줄 (J)', 3, 'unit'],
+        ['전압(전위차)을 나타내는 국제 표준 단위', '볼트 (V)', 1, 'unit'], ['전류의 세기를 나타내는 국제 표준 단위', '암페어 (A)', 2, 'unit'],
+        ['전기 저항의 크기를 나타내는 국제 표준 단위', '옴 (Ω)', 2, 'unit'], ['열과 온도의 기본 단위 중 절대온도의 단위', '켈빈 (K)', 4, 'unit'],
+        ['물체가 외부 힘을 받지 않으면 현재 운동 상태를 유지하려는 성질', '관성', 2, 'law'], ['모든 작용에는 크기가 같고 방향이 반대인 반작용이 따른다는 법칙', '작용·반작용 법칙', 2, 'law'],
+        ['유체 속에서 물체가 위쪽으로 받는 떠받치는 힘', '부력', 2, 'phenom'], ['공기나 물의 속력이 빨라지면 압력이 낮아지는 원리', '베르누이 원리', 5, 'law'],
+        ['밀폐된 유체에 가해진 압력이 모든 방향으로 똑같이 전달되는 원리', '파스칼의 원리', 5, 'law'], ['온도가 일정할 때 기체의 부피는 압력에 반비례한다는 법칙', '보일의 법칙', 4, 'law'],
+        ['압력이 일정할 때 기체의 부피는 절대온도에 비례한다는 법칙', '샤를의 법칙', 4, 'law'], ['물질의 상태 변화 중 고체가 액체를 거치지 않고 바로 기체가 되는 현상', '승화', 3, 'phenom'],
+        ['산성과 염기성이 만나 물과 염을 생성하는 화학 반응', '중화 반응', 3, 'phenom'], ['철이 공기 중 산소 및 수분과 결합해 붉은 녹이 스는 현상', '산화 반응 (부식)', 2, 'phenom'],
+        ['화학 반응에서 자신은 변하지 않으면서 반응 속도만 조절하는 물질', '촉매', 3, 'chem'], ['태양계에서 태양에 가장 가까이 공전하는 행성', '수성', 1, 'planet'],
+        ['두꺼운 이산화탄소 대기로 인해 표면 온도가 가장 뜨거운 행성', '금성', 2, 'planet'], ['붉은 산화철 토양 때문에 "붉은 행성"이라 불리는 행성', '화성', 1, 'planet'],
+        ['자전축이 거의 누운 채로 공전하는 청록색 얼음 거인 행성', '천왕성', 4, 'planet'], ['태양계 가장 바깥쪽의 푸른 행성으로 강한 폭풍이 부는 행성', '해왕성', 3, 'planet'],
+        ['달이 태양을 완전히 또는 부분적으로 가리는 천문 현상', '일식', 2, 'astro'], ['지구의 그림자 속에 달이 들어가 붉게 어두워지는 현상', '월식', 2, 'astro'],
+        ['지구에서 가장 가까운 항성(스스로 빛을 내는 별)', '태양', 1, 'astro'], ['밤하늘에서 북쪽 방향을 찾을 때 기준이 되는 작은곰자리 별', '북극성 (폴라리스)', 1, 'astro'],
+        ['유성이 대기권에서 다 타지 않고 지표면에 떨어진 암석 조각', '운석', 2, 'astro'], ['우리 은하의 중심에 존재한다고 알려진 초거대 천체', '초대질량 블랙홀', 4, 'astro'],
+        ['지구의 지각을 구성하는 암석 중 마그마가 식어서 굳어진 암석', '화성암', 3, 'earth'], ['퇴적물이 쌓여 다져지고 굳어져 생성되며 화석이 잘 발견되는 암석', '퇴적암', 3, 'earth'],
+        ['기존 암석이 높은 열과 압력을 받아 성질이 변한 암석', '변성암', 4, 'earth'], ['지구 대기의 층상 구조 중 오존층이 존재하여 자외선을 흡수하는 층', '성층권', 3, 'earth'],
+        ['지구 대기의 층상 구조 중 기상 현상(비, 눈, 구름)이 일어나는 최하층', '대류권', 3, 'earth'], ['지구 대기의 층상 구조 중 유성(별똥별)이 주로 타서 빛나는 층', '중간권', 5, 'earth'],
+        ['지구 대기의 층상 구조 중 오로라가 관측되며 일교차가 매우 큰 최상층', '열권', 5, 'earth'], ['인체 혈액 속 산소를 운반하는 붉은색 혈구 세포', '적혈구', 1, 'bio'],
+        ['체내에 침입한 세균이나 바이러스와 싸워 면역 기능을 담당하는 혈구', '백혈구', 1, 'bio'], ['인체에서 음식물의 영양분이 대부분 흡수되는 소화기관', '소장 (작은창자)', 2, 'bio'],
+        ['인체에서 혈액을 온몸으로 펌프질하여 순환시키는 근육 기관', '심장', 1, 'bio'], ['시각 정보를 받아들이는 눈의 안쪽 신경막', '망막', 3, 'bio'],
+        ['소리의 진동을 감지하여 청신경으로 전달하는 귀의 달팽이 모양 기관', '달팽이관', 2, 'bio'], ['인체 근육과 뼈를 연결해 주는 강한 결합 조직', '힘줄 (건)', 4, 'bio'],
+        ['뼈와 뼈 사이를 연결하여 관절을 지지해 주는 결합 조직', '인대', 3, 'bio'], ['식물 세포에는 있지만 동물 세포에는 없는 단단한 외벽 구조', '세포벽', 2, 'bio']
+      ],
+      general: [
+        ['국제 연합(UN) 본부가 위치해 있는 미국의 대도시', '뉴욕', 2, 'city'], ['세계 보건 기구(WHO)의 본부가 있는 스위스의 도시', '제네바', 4, 'city'],
+        ['국제 적십자 위원회(ICRC)의 창설자', '앙리 뒤낭', 5, 'person'], ['올림픽 성화가 최초로 채화되는 그리스의 유적지', '올림피아', 3, 'city'],
+        ['노벨상 시상식 중 평화상만 단독으로 수여되는 국가의 수도', '노르웨이 오슬로', 5, 'city'], ['우리나라에서 1년 중 밤의 길이가 가장 긴 절기', '동지 (冬至)', 1, 'holiday'],
+        ['음력 1월 1일 우리나라 최대 명절 중 하나', '설날', 1, 'holiday'], ['음력 8월 15일 햇곡식과 햇과일로 차례를 지내는 명절', '추석 (한가위)', 1, 'holiday'],
+        ['음력 5월 5일 창포물에 머리를 감고 그네를 뛰던 세시 명절', '단오', 2, 'holiday'], ['우리나라 화폐 5만원권에 그려진 인물', '신사임당', 1, 'person'],
+        ['우리나라 화폐 1만원권에 그려진 인물', '세종대왕', 1, 'person'], ['우리나라 화폐 5천원권에 그려진 인물', '율곡 이이', 1, 'person'],
+        ['우리나라 화폐 1천원권에 그려진 인물', '퇴계 이황', 1, 'person'], ['우리나라 동전 100원짜리에 새겨진 위인', '충무공 이순신', 1, 'person'],
+        ['화재 발생 시 신고하는 긴급 전화번호', '119', 1, 'num'], ['범죄 신고 및 경찰 출동 요청 긴급 전화번호', '112', 1, 'num'],
+        ['바둑판의 가로와 세로 줄 개수', '19줄 × 19줄', 2, 'game'], ['체스판의 전체 칸 수', '64칸 (8×8)', 2, 'game'],
+        ['포커 카드(트럼프) 한 벌의 조커 제외 기본 장수', '52장', 2, 'game'], ['타로 카드 한 벌(메이저+마이너 아르카나)의 총 장수', '78장', 5, 'game'],
+        ['이탈리아의 대표 면 요리로 납작한 면을 겹쳐 굽는 요리', '라자냐', 3, 'food'], ['스페인의 대표 쌀 요리로 사프란과 해산물을 넣고 볶은 요리', '파에야', 3, 'food'],
+        ['베트남의 대표 쌀국수 요리', '퍼 (Pho)', 2, 'food'], ['프랑스의 길쭉하고 겉이 바삭한 대표 빵', '바게트', 1, 'food'],
+        ['햇빛을 쬐면 피부에서 자연 합성되는 지용성 비타민', '비타민 D', 2, 'nutri'], ['야맹증 예방과 시력 유지에 필수적인 비타민', '비타민 A', 3, 'nutri'],
+        ['혈액 내 적혈구 생성에 필요하며 부족 시 빈혈을 유발하는 무기질', '철분 (Fe)', 2, 'nutri'], ['뼈와 치아를 구성하는 가장 중요한 무기질 성분', '칼슘 (Ca)', 1, 'nutri'],
+        ['결혼 25주년을 기념하여 부르는 명칭', '은혼식', 3, 'age'], ['결혼 50주년을 기념하여 부르는 명칭', '금혼식', 3, 'age'],
+        ['사람의 나이 60세를 기념하여 축하하는 잔치', '환갑 (회갑)', 1, 'age'], ['사람의 나이 70세를 이르는 한자어 별칭', '고희 (칠순)', 2, 'age'],
+        ['사람의 나이 80세를 이르는 한자어 별칭', '산수 (팔순)', 4, 'age'], ['항공기 블랙박스의 실제 외관 색상', '주황색 (오렌지색)', 3, 'term'],
+        ['선박이나 항공기에서 조난 시 음성으로 외치는 국제 조난 신호', '메이데이 (Mayday)', 3, 'term'], ['경매에서 최고가를 부른 사람에게 물건이 낙찰될 때 치는 의사봉 명칭', '개블 (Gavel)', 6, 'term'],
+        ['에스프레소 위에 우유 거품을 풍성하게 얹은 커피', '카푸치노', 2, 'food'], ['여권을 발급하는 대한민국 정부 부처', '외교부', 3, 'term']
+      ],
+      geography: [
+        ['미국 최대 도시 뉴욕에 위치한 자유의 여신상을 선물한 나라', '프랑스', 2, 'country'], ['이탈리아 로마에 위치한 고대 원형 경기장 유적', '콜로세움', 1, 'landmark'],
+        ['이탈리아 피사에 있는 기울어진 종탑', '피사의 사탑', 1, 'landmark'], ['그리스 아테네의 아크로폴리스 언덕 위에 세워진 고대 신전', '파르테논 신전', 2, 'landmark'],
+        ['인도 아그라에 무굴 제국 황제 샤 자한이 왕비를 추모해 지은 대리석 묘당', '타지마할', 2, 'landmark'], ['중국 베이징에 위치한 명·청 시대의 거대한 황궁 유적', '자금성 (고궁)', 1, 'landmark'],
+        ['캄보디아에 위치한 세계 최대 규모의 힌두교·불교 사원 유적', '앙코르 와트', 2, 'landmark'], ['요르단의 붉은 사암 절벽을 깎아 만든 고대 나바테아 왕국 유적 도시', '페트라', 4, 'landmark'],
+        ['칠레령 이스터섬에 세워진 거대한 사람 얼굴 석상들', '모아이 석상', 2, 'landmark'], ['브라질 리우데자네이루 코르코바두 산 정상에 세워진 거대 조각상', '구세주 그리스도상', 2, 'landmark'],
+        ['호주 시드니 항구에 위치한 조개껍데기 지붕 모양의 공연장', '시드니 오페라 하우스', 1, 'landmark'], ['미국과 캐나다 국경에 위치한 북미 최대의 웅장한 폭포', '나이아가라 폭포', 1, 'nature_geo'],
+        ['아프리카 잠비아와 짐바브웨 국경에 있는 세계 최대 규모의 폭포', '빅토리아 폭포', 3, 'nature_geo'], ['남아메리카 베네수엘라에 있는 세계에서 낙차가 가장 큰 폭포', '앙헬 폭포 (엔젤 폭포)', 4, 'nature_geo'],
+        ['러시아 시베리아 남부에 위치한 세계에서 가장 깊고 오래된 담수호', '바이칼 호', 4, 'nature_geo'], ['태평양 서부에 위치한 지구상에서 가장 깊은 해구(약 11,000m)', '마리아나 해구', 3, 'nature_geo'],
+        ['적도가 지나가는 남아메리카 국가로 국명 자체가 적도를 뜻하는 나라', '에콰도르', 3, 'country'], ['스페인과 모로코 사이, 대서양과 지중해를 연결하는 해협', '지브롤터 해협', 4, 'strait'],
+        ['이집트에 위치하며 지중해와 홍해를 연결하는 인공 운하', '수에즈 운하', 3, 'strait'], ['아시아와 북아메리카(러시아와 알래스카) 사이의 좁은 해협', '베링 해협', 3, 'strait'],
+        ['영국과 프랑스 사이의 도버 해협 아래를 통과하는 해저 철도 터널', '채널 터널 (유로터널)', 4, 'strait'], ['네덜란드가 바다를 막아 간척한 땅을 일컫는 지형 용어', '폴더 (간척지)', 5, 'terrain'],
+        ['아이슬란드와 같이 화산 지대에서 지하수가 주기적으로 뿜어져 나오는 온천', '간헐천 (게이저)', 3, 'terrain'], ['사막 한가운데 지하수가 솟아나 나무와 풀이 자라는 곳', '오아시스', 1, 'terrain'],
+        ['대한민국에서 면적이 가장 큰 섬', '제주도', 1, 'island'], ['대한민국에서 두 번째로 면적이 큰 섬', '거제도', 3, 'island'],
+        ['대한민국에서 세 번째로 면적이 큰 섬', '진도', 4, 'island'], ['대한민국에서 가장 긴 강', '낙동강 (약 510km)', 2, 'river'],
+        ['한반도 전체에서 가장 긴 강', '압록강 (약 790km)', 2, 'river'], ['백두산 천지에서 발원하여 동해로 흘러드는 강', '두만강', 3, 'river'],
+        ['서울특별시를 동서로 가로질러 서해로 흐르는 강', '한강', 1, 'river'], ['경상북도 경주시에 위치한 신라 시대 천문 관측대', '첨성대', 1, 'landmark'],
+        ['경상북도 경주시 토함산에 위치한 석굴 사원 유네스코 세계유산', '석굴암', 1, 'landmark'], ['독일의 수도는 어디인가요?', '베를린', 1, 'capital'],
+        ['스페인의 수도는 어디인가요?', '마드리드', 1, 'capital'], ['이탈리아의 수도는 어디인가요?', '로마', 1, 'capital'],
+        ['태국의 수도는 어디인가요?', '방콕', 1, 'capital'], ['베트남의 수도는 어디인가요?', '하노이', 2, 'capital'],
+        ['인도의 수도는 어디인가요?', '뉴델리', 2, 'capital'], ['터키(튀르키예)의 수도는 어디인가요?', '앙카라', 3, 'capital'],
+        ['뉴질랜드의 수도는 어디인가요?', '웰링턴', 4, 'capital'], ['세계에서 인구가 가장 많은 국가(2023년 이후 기준)', '인도', 2, 'country'],
+        ['아프리카 대륙에서 면적이 가장 넓은 나라', '알제리', 5, 'country'], ['남아메리카에서 면적과 인구가 가장 큰 나라', '브라질', 1, 'country'],
+        ['하와이 제도가 속해 있는 대양', '태평양', 1, 'ocean'], ['몰디브와 세이셸이 위치해 있는 대양', '인도양', 3, 'ocean'],
+        ['북극점을 중심으로 둘러싸인 바다', '북극해', 1, 'ocean'], ['알프스 산맥의 최고봉 (해발 4,808m)', '몽블랑', 3, 'mountain'],
+        ['일본의 상징이자 가장 높은 성층 화산 (해발 3,776m)', '후지산', 1, 'mountain'], ['안데스 산맥의 최고봉으로 아메리카 대륙 최고봉 (해발 6,961m)', '아콩카과산', 6, 'mountain'],
+        ['아프리카 대륙에서 가장 높은 산 (탄자니아 위치)', '킬리만자로산', 2, 'mountain'], ['유럽 대륙에서 가장 긴 강 (러시아 흐르는 강)', '볼가강', 4, 'river'],
+        ['독일과 동유럽 여러 나라의 수도를 거쳐 흑해로 흐르는 강', '다뉴브강 (도나우강)', 3, 'river'], ['중국에서 가장 긴 강이자 아시아 최장 하천', '양쯔강 (창장강)', 2, 'river']
+      ],
+      literature: [
+        ['‘백문이 불여일견’의 정확한 뜻', '백 번 듣는 것이 한 번 보는 것만 못하다', 1, 'idiom_mean'], ['‘동문서답’의 정확한 뜻', '동쪽을 묻는데 서쪽을 대답함 (엉뚱한 대답)', 1, 'idiom_mean'],
+        ['‘일석이조’의 정확한 뜻', '돌 하나를 던져 새 두 마리를 잡음 (한 가지 일로 두 가지 이익)', 1, 'idiom_mean'], ['‘유비무환’의 정확한 뜻', '미리 준비가 되어 있으면 근심이 없다', 1, 'idiom_mean'],
+        ['‘과유불급’의 정확한 뜻', '정도를 지나침은 미치지 못함과 같다', 2, 'idiom_mean'], ['‘온고지신’의 정확한 뜻', '옛것을 익히고 그것을 미루어 새것을 앎', 2, 'idiom_mean'],
+        ['‘역지사지’의 정확한 뜻', '처지를 바꾸어 생각함', 1, 'idiom_mean'], ['‘결초보은’의 정확한 뜻', '죽어서도 은혜를 갚음', 3, 'idiom_mean'],
+        ['‘고진감래’의 정확한 뜻', '쓴 것이 다하면 단 것이 옴 (고생 끝에 낙)', 1, 'idiom_mean'], ['‘토사구팽’의 정확한 뜻', '필요할 때는 쓰고 쓸모없어지면 버림', 2, 'idiom_mean'],
+        ['‘조삼모사’의 정확한 뜻', '간사한 꾀로 남을 속여 희롱함', 2, 'idiom_mean'], ['‘화룡점정’의 정확한 뜻', '가장 요긴한 부분을 완성하여 전체를 살림', 2, 'idiom_mean'],
+        ['‘청출어람’의 정확한 뜻', '제자가 스승보다 더 나아짐', 2, 'idiom_mean'], ['‘이심전심’의 정확한 뜻', '마음에서 마음으로 뜻이 통함', 1, 'idiom_mean'],
+        ['‘군계일학’의 정확한 뜻', '평범한 무리 가운데 뛰어난 한 사람', 3, 'idiom_mean'], ['‘학수고대’의 정확한 뜻', '학의 목처럼 목을 길게 빼고 간절히 기다림', 2, 'idiom_mean'],
+        ['‘작심삼일’의 정확한 뜻', '단단히 먹은 마음이 사흘을 가지 못함', 1, 'idiom_mean'], ['‘풍전등화’의 정확한 뜻', '바람 앞의 등불처럼 매우 위태로운 처지', 2, 'idiom_mean'],
+        ['‘설상가상’의 정확한 뜻', '눈 위에 서리가 덮인다는 뜻으로 불행이 겹침', 2, 'idiom_mean'], ['‘대기만성’의 정확한 뜻', '큰 그릇은 늦게 이루어진다 (큰 인물은 오랜 노력 끝에 성취)', 2, 'idiom_mean'],
+        ['‘동병상련’의 정확한 뜻', '같은 처지에 있는 사람끼리 서로 가엾게 여김', 2, 'idiom_mean'], ['‘일취월장’의 정확한 뜻', '학업이나 실력이 날로 달로 발전함', 2, 'idiom_mean'],
+        ['‘주객전도’의 정확한 뜻', '주인과 손님의 위치가 뒤바뀜 (사물의 경중이 바뀜)', 2, 'idiom_mean'], ['‘천고마비’의 정확한 뜻', '하늘이 높고 말이 살찌는 좋은 가을 계절', 1, 'idiom_mean'],
+        ['한글 맞춤법상 올바른 표기: "오랜만에" vs "오랫만에"', '오랜만에', 2, 'spelling'], ['한글 맞춤법상 올바른 표기: "금세" vs "금새"', '금세', 3, 'spelling'],
+        ['한글 맞춤법상 올바른 표기: "어떡해" vs "어떻해"', '어떡해', 2, 'spelling'], ['한글 맞춤법상 올바른 표기: "되요" vs "돼요"', '돼요 (되어요)', 2, 'spelling'],
+        ['한글 맞춤법상 올바른 표기: "웬일" vs "왠일"', '웬일', 3, 'spelling'], ['한글 맞춤법상 올바른 표기: "희한하다" vs "희안하다"', '희한하다', 3, 'spelling'],
+        ['한글 맞춤법상 올바른 표기: "역할" vs "역활"', '역할', 2, 'spelling'], ['한글 맞춤법상 올바른 표기: "일사불란" vs "일사분란"', '일사불란', 3, 'spelling'],
+        ['한글 맞춤법상 올바른 표기: "부딪히다" vs "부딪치다" (피동 표현)', '부딪히다', 4, 'spelling'], ['한글 맞춤법상 올바른 표기: "할게요" vs "할께요"', '할게요', 2, 'spelling'],
+        ['소설 「소나기」를 집필한 한국 현대 단편소설의 거장', '황순원', 2, 'author'], ['소설 「메밀꽃 필 무렵」을 집필한 작가', '이효석', 2, 'author'],
+        ['소설 「동백꽃」과 「봄·봄」을 집필한 해학 소설가', '김유정', 2, 'author'], ['시집 「하늘과 바람과 별과 시」를 남긴 시인', '윤동주', 2, 'author'],
+        ['고전 소설 「춘향전」에서 이몽룡의 충직한 몸종 이름', '방자', 1, 'char'], ['고전 소설 「심청전」에서 심청이가 몸을 던진 바다', '인당수', 1, 'place_lit'],
+        ['고전 소설 「흥부전」에서 흥부가 다리를 고쳐 준 새', '제비', 1, 'char'], ['셰익스피어 희곡 「베니스의 상인」에 등장하는 고리대금업자', '샤일록', 3, 'char'],
+        ['생텍쥐페리의 「어린 왕자」에서 어린 왕자가 살던 소행성 번호', 'B612', 2, 'lit_term'], ['단테의 「신곡」에서 단테를 지옥과 연옥으로 안내하는 고대 로마 시인', '베르길리우스', 6, 'char'],
+        ['호메로스의 고대 그리스 서사시 두 편', '일리아스와 오디세이아', 3, 'work']
+      ],
+      art: [
+        ['악보에서 음을 반음 올리는 변화표 기호', '샤프 (♯)', 1, 'music_sym'], ['악보에서 음을 반음 내리는 변화표 기호', '플랫 (♭)', 1, 'music_sym'],
+        ['악보에서 올리거나 내린 음을 원래 음으로 되돌리는 기호', '내추럴 (제자리표, ♮)', 2, 'music_sym'], ['악보에서 "매우 빠르게" 연주하라는 이탈리아어 빠르기말', '프레스토 (Presto)', 4, 'tempo'],
+        ['악보에서 "빠르게" 연주하라는 이탈리아어 빠르기말', '알레그로 (Allegro)', 2, 'tempo'], ['악보에서 "느리게" 연주하라는 이탈리아어 빠르기말', '아다지오 (Adagio)', 3, 'tempo'],
+        ['악보에서 "점점 세게" 연주하라는 셈여림표', '크레셴도 (Crescendo)', 2, 'tempo'], ['악보에서 "점점 여리게" 연주하라는 셈여림표', '데크레셴도 (디미누엔도)', 3, 'tempo'],
+        ['건반 악기 중 파이프를 통해 바람을 보내 소리를 내는 거대 악기', '파이프 오르간', 2, 'inst'], ['타악기 중 음정을 조율할 수 있는 오케스트라용 큰북', '팀파니', 4, 'inst'],
+        ['금관악기 중 슬라이드를 밀고 당겨 음높이를 조절하는 악기', '트롬본', 3, 'inst'], ['목관악기 중 겹리드를 사용하며 오케스트라 튜닝의 기준이 되는 악기', '오보에', 5, 'inst'],
+        ['베토벤 교향곡 3번의 부제', '영웅 (Eroica)', 4, 'sym_sub'], ['베토벤 교향곡 5번의 부제', '운명', 2, 'sym_sub'],
+        ['베토벤 교향곡 6번의 부제', '전원', 3, 'sym_sub'], ['베토벤 교향곡 9번의 부제', '합창', 2, 'sym_sub'],
+        ['드보르자크가 미국 체류 시절 작곡한 교향곡 제9번의 부제', '신세계로부터', 3, 'sym_sub'], ['오페라 「카르멘」을 작곡한 프랑스 작곡가', '조르주 비제', 4, 'composer'],
+        ['오페라 「투란도트」 중 아리아 「공주는 잠 못 이루고」의 작곡가', '자코모 푸치니', 4, 'composer'], ['오페라 「마술피리」와 「피가로의 결혼」을 작곡한 천재 작곡가', '볼프강 아마데우스 모차르트', 2, 'composer'],
+        ['우리나라 애국가를 작곡한 한국 근대 음악가', '안익태', 1, 'composer'], ['베토벤의 유일한 오페라 작품 제목', '피델리오', 7, 'music_work'],
+        ['바흐가 30개의 변주곡으로 작곡한 건반 악기 걸작', '골드베르크 변주곡', 6, 'music_work'], ['다 빈치가 원근법과 심리 묘사를 극대화해 그린 벽화 걸작', '최후의 만찬', 1, 'painting'],
+        ['보티첼리가 조개껍데기 위에서 탄생하는 미의 여신을 그린 르네상스 명화', '비너스의 탄생', 2, 'painting'], ['라파엘로가 고대 그리스 철학자들을 한 화폭에 담은 바티칸 프레스코화', '아테네 학당', 3, 'painting'],
+        ['렘브란트가 빛과 어둠의 극적 대비(명암법)로 그린 대표 집단 초상화', '야경 (야간 순찰)', 4, 'painting'], ['밀레가 추수 후 떨어진 이삭을 줍는 농민 여인들을 그린 사실주의 회화', '이삭 줍는 여인들', 2, 'painting'],
+        ['밀레가 저녁 종소리에 맞춰 기도하는 농부 부부를 그린 명화', '만종', 2, 'painting'], ['들라크루아가 프랑스 7월 혁명을 주제로 그린 낭만주의 대표작', '민중을 이끄는 자유의 여신', 3, 'painting'],
+        ['쇠라가 수많은 작은 색점을 찍어 빛의 혼합을 표현한 점묘법 대표작', '그랑드 자트 섬의 일요일 오후', 4, 'painting'], ['신라 시대 화가 솔거가 황룡사 벽에 그려 새들이 날아들었다는 전설의 그림', '노송도 (늙은 소나무 그림)', 3, 'painting'],
+        ['조선 후기 화가 신윤복의 대표 풍속화로 그네 뛰기와 냇가 풍경을 담은 그림', '단오풍정', 2, 'painting'], ['프랑스 조각가 로댕이 단테의 「신곡」에서 영감을 받아 제작한 대표 조각상', '생각하는 사람', 1, 'art_term'],
+        ['건축과 미술에서 가장 조화롭고 아름다운 비율로 여겨지는 약 1 : 1.618의 비율', '황금비율 (황금비)', 2, 'art_term'], ['색의 3속성을 구성하는 세 가지 요소', '색상, 명도, 채도', 3, 'art_term'],
+        ['고려 시대에 발전하여 비취색 빛깔과 상감 기법으로 세계적 명성을 얻은 도자기', '고려청자 (상감청자)', 1, 'craft'], ['조선 시대에 순백의 단아한 미를 보여준 대표 도자기', '조선백자 (달항아리)', 1, 'craft'],
+        ['한국 현대 비디오 아트의 창시자로 TV 모니터를 활용한 예술가', '백남준', 1, 'artist'], ['르네상스 시대 원근법을 체계화한 건축가 겸 화가', '브루넬레스키', 6, 'artist']
+      ],
+      sports: [
+        ['축구 경기의 전·후반 정규 시간 합계', '90분 (전반 45분 + 후반 45분)', 1, 'rule_val'], ['축구에서 공격수가 공보다 앞서 상대 진영에 위치해 반칙이 되는 규칙', '오프사이드', 2, 'term'],
+        ['축구에서 한 경기 중 옐로카드를 2장 받으면 주어지는 카드', '레드카드 (퇴장)', 1, 'term'], ['야구 경기의 정규 이닝 수', '9이닝 (9회)', 1, 'rule_val'],
+        ['야구에서 타자가 스트라이크 3개를 당해 아웃되는 것', '삼진 (스트라이크아웃)', 1, 'term'], ['야구에서 투수가 던진 공이 스트라이크 존을 벗어나 볼 4개가 되면 타자가 1루로 진루하는 것', '볼넷 (포볼)', 1, 'term'],
+        ['야구에서 한 타자가 한 경기에 단타·2루타·3루타·홈런을 모두 기록하는 진기록', '사이클링 히트 (히트 포 더 사이클)', 4, 'term'], ['농구에서 공격 제한 시간(샷 클락)은 몇 초인가요 (FIBA/NBA 공통)', '24초', 3, 'rule_val'],
+        ['배구 경기에서 한 세트를 이기기 위해 먼저 도달해야 하는 기본 점수 (5세트 제외)', '25점 (2점 차 이상)', 2, 'rule_val'], ['배구에서 상대의 강한 스파이크를 몸을 날려 받아내는 수비 기술', '디그 (Dig)', 3, 'term'],
+        ['배구에서 수비 전문 포지션으로 다른 색 유니폼을 입는 선수', '리베로', 2, 'pos'], ['탁구 경기에서 한 세트를 이기기 위한 기본 승점', '11점 (2점 차 이상)', 2, 'rule_val'],
+        ['배드민턴 단식과 복식에서 한 세트를 승리하는 기본 점수', '21점 (랠리포인트제)', 2, 'rule_val'], ['테니스 경기에서 40:40 동점이 된 상태를 부르는 용어', '듀스 (Deuce)', 1, 'term'],
+        ['테니스에서 점수 0점을 부르는 고유 용어', '러브 (Love)', 2, 'term'], ['테니스에서 서브한 공이 네트를 스치고 상대 서비스 코트에 들어갔을 때 다시 치는 판정', '렛 (Let)', 3, 'term'],
+        ['골프에서 기준 타수(Par)보다 1타 적게 홀인하는 용어', '버디 (Birdie)', 1, 'golf'], ['골프에서 기준 타수(Par)보다 1타 많이 홀인하는 용어', '보기 (Bogey)', 2, 'golf'],
+        ['골프에서 티샷으로 친 공이 한 번에 홀컵에 들어가는 것', '홀인원 (Hole-in-one)', 1, 'golf'], ['수영 자유형·배영·평영·접영 4가지 영법을 혼자 순서대로 헤엄치는 종목', '개인혼영', 2, 'event'],
+        ['피겨 스케이팅에서 공중에서 3바퀴 반을 회전하는 고난도 점프', '트리플 악셀', 2, 'term'], ['컬링 경기에서 표적의 중심 원을 부르는 명칭', '버튼 (티)', 4, 'equip'],
+        ['아이스하키 경기에서 공 대신 사용하는 단단한 고무 원반', '퍽 (Puck)', 1, 'equip'], ['펜싱의 세 가지 종목(플뢰레, 에페) 외 나머지 한 종목', '사브르', 2, 'event'],
+        ['유도 경기에서 상대를 메치거나 누르기로 완벽히 제압했을 때 선언되는 최고 판정', '한판 (잇폰)', 1, 'term'], ['복싱 경기에서 선수가 다운된 뒤 심판이 몇 초까지 세면 KO가 선언되나요', '10초 (텐 카운트)', 1, 'rule_val'],
+        ['볼링에서 3회 연속 스트라이크를 기록했을 때 부르는 용어', '터키 (Turkey)', 2, 'term'], ['양궁 경기에서 화살을 쏘는 활시위를 당기는 손가락 보호 장비', '핑거 탭', 4, 'equip'],
+        ['야구에서 투수가 던지는 구종 중 공이 홈플레이트 앞에서 급격히 아래로 떨어지는 변화구', '포크볼 (스플리터)', 3, 'term'], ['축구에서 페널티킥을 찰 때 골키퍼와 키커 사이의 거리', '11m (12야드)', 3, 'measure'],
+        ['농구 골대의 지면으로부터 림(링)까지의 표준 높이', '3.05m (10피트)', 4, 'measure'], ['배구 네트의 남자부 표준 높이', '2.43m', 5, 'measure'],
+        ['쇼트트랙 스피드스케이팅 경기 트랙 한 바퀴의 공식 둘레 길이', '111.12m', 5, 'measure'], ['럭비 경기에서 상대 엔드존에 공을 찍어 득점하는 플레이', '트라이 (Try)', 3, 'term'],
+        ['미식축구(NFL) 결승전을 일컫는 미국 최대 스포츠 이벤트', '슈퍼볼 (Super Bowl)', 2, 'champ'], ['미국 프로야구 메이저리그(MLB)의 최종 챔피언 결정전', '월드시리즈', 2, 'champ'],
+        ['전 세계 도로 사이클 대회 중 가장 권위 있는 프랑스 일주 대회', '투르 드 프랑스', 3, 'champ'], ['서핑이 올림픽 정식 종목으로 처음 채택된 대회', '2020 도쿄 올림픽', 4, 'olympic'],
+        ['브레이킹(비보잉)이 올림픽 정식 종목으로 처음 데뷔한 대회', '2024 파리 올림픽', 3, 'olympic']
+      ],
+      tech: [
+        ['컴퓨터에서 파일을 영구 삭제하기 전 임시로 보관하는 폴더', '휴지통', 1, 'basic'], ['윈도우 운영체제에서 작업을 되돌리기(실행 취소) 하는 단축키', 'Ctrl + Z', 1, 'shortcut'],
+        ['윈도우 운영체제에서 선택한 항목을 복사하는 단축키', 'Ctrl + C', 1, 'shortcut'], ['윈도우 운영체제에서 복사한 항목을 붙여넣는 단축키', 'Ctrl + V', 1, 'shortcut'],
+        ['윈도우 운영체제에서 전체 항목을 한 번에 선택하는 단축키', 'Ctrl + A', 1, 'shortcut'], ['인터넷 웹 브라우저에서 현재 페이지를 새로고침하는 기능키', 'F5', 1, 'shortcut'],
+        ['컴퓨터 저장 용량 단위 중 1,024 메가바이트(MB)에 해당하는 단위', '1 기가바이트 (GB)', 1, 'unit_t'], ['컴퓨터 저장 용량 단위 중 1,024 기가바이트(GB)에 해당하는 단위', '1 테라바이트 (TB)', 1, 'unit_t'],
+        ['반도체 기억장치 중 전원이 꺼져도 데이터가 유지되는 플래시 메모리 기반 저장장치', 'SSD (솔리드 스테이트 드라이브)', 2, 'hw'], ['근거리 무선 통신 기술로 교통카드나 모바일 결제에 활용되는 기술', 'NFC', 2, 'net'],
+        ['인공위성 신호를 이용해 현재 위치와 좌표를 파악하는 항법 시스템', 'GPS', 1, 'net'], ['인터넷에 연결된 모든 기기에 부여되는 고유한 네트워크 주소', 'IP 주소', 2, 'net'],
+        ['숫자로 된 IP 주소를 사람이 외우기 쉬운 영문 이름으로 변환해 주는 시스템', 'DNS (도메인 네임 시스템)', 3, 'net'], ['웹사이트에 접속할 때 주소창에 입력하는 자원 위치 식별자 약자', 'URL', 2, 'net'],
+        ['악의적인 해커의 침입으로부터 내부 네트워크를 보호하는 보안 시스템', '방화벽 (Firewall)', 2, 'sec'], ['비밀번호 외에 문자 인증번호나 생체인식을 추가로 요구하는 보안 방식', '2단계 인증 (2FA)', 2, 'sec'],
+        ['신뢰할 수 있는 기관이나 지인을 사칭해 개인정보를 탈취하는 사기 수법', '피싱 (Phishing)', 2, 'sec'], ['악성 코드 감염 후 시스템 부팅 영역까지 장악하는 고위험 악성 프로그램', '루트킷 (Rootkit)', 6, 'sec'],
+        ['중앙 서버 없이 참여자들이 거래 장부를 분산 저장하는 데이터 보안 기술', '블록체인 (Blockchain)', 2, 'trend'], ['가상 세계와 현실 세계가 융합된 3차원 디지털 공간을 일컫는 용어', '메타버스 (Metaverse)', 2, 'trend'],
+        ['방대한 규모의 정형·비정형 데이터를 분석해 가치를 추출하는 기술', '빅데이터 (Big Data)', 1, 'trend'], ['가전제품, 센서 등이 인터넷에 연결되어 서로 데이터를 주고받는 기술', '사물인터넷 (IoT)', 2, 'trend'],
+        ['인터넷 서버를 통해 저장공간과 연산 자원을 빌려 쓰는 컴퓨팅 환경', '클라우드 컴퓨팅', 2, 'trend'], ['인간의 신경망 구조를 모방해 스스로 학습하는 인공지능 핵심 기술', '딥러닝 (심층학습)', 2, 'trend'],
+        ['ChatGPT와 같은 대규모 언어 모델의 기반이 된 구글 발표 신경망 아키텍처', '트랜스포머 (Transformer)', 5, 'trend'], ['프로그래밍에서 소스 코드의 문법적 오류를 찾아 수정하는 작업', '디버깅 (Debugging)', 2, 'dev'],
+        ['데이터를 후입선출(LIFO) 방식으로 저장하고 꺼내는 자료구조', '스택 (Stack)', 4, 'dev'], ['데이터를 선입선출(FIFO) 방식으로 처리하는 자료구조', '큐 (Queue)', 4, 'dev'],
+        ['소프트웨어 개발에서 코드 변경 이력을 관리하는 대표적 분산 버전 관리 시스템', 'Git (깃)', 3, 'dev'], ['프로그램 간에 데이터를 주고받기 위해 정의된 인터페이스 규칙', 'API', 3, 'dev'],
+        ['가장 대중적인 오픈소스 스마트폰 운영체제로 구글이 주도하는 OS', '안드로이드 (Android)', 1, 'os'], ['아이폰과 아이패드에서 구동되는 애플의 모바일 운영체제', 'iOS', 1, 'os'],
+        ['이미지 파일 형식 중 투명 배경을 지원하며 무손실 압축을 사용하는 포맷', 'PNG', 2, 'fmt'], ['움직이는 짧은 이미지를 표현할 때 널리 쓰이는 그래픽 파일 포맷', 'GIF', 1, 'fmt'],
+        ['디지털 카메라와 웹 사진에서 가장 널리 쓰이는 손실 압축 이미지 포맷', 'JPEG (JPG)', 1, 'fmt'], ['어느 기기에서 열어도 문서 레이아웃이 깨지지 않도록 만든 문서 파일 형식', 'PDF', 1, 'fmt'],
+        ['여러 개의 파일이나 폴더를 하나의 파일로 묶어 용량을 줄이는 형식', 'ZIP (압축 파일)', 1, 'fmt'], ['데이터를 키-값(Key-Value) 쌍의 텍스트 형태로 표현하는 가벼운 데이터 교환 형식', 'JSON', 3, 'fmt'],
+        ['컴퓨터 화면을 구성하는 가장 작은 점 단위의 화소 명칭', '픽셀 (Pixel)', 1, 'disp'], ['초당 화면에 표시되는 정지 이미지 프레임 수를 나타내는 단위', 'FPS (초당 프레임)', 2, 'unit_t'],
+        ['모니터 화면이 1초에 몇 번 새로 그려지는지를 나타내는 주사율 단위', '헤르츠 (Hz)', 2, 'unit_t'], ['컴퓨터 부팅 시 가장 먼저 하드웨어를 초기화하고 OS를 불러오는 펌웨어', 'BIOS (UEFI)', 4, 'hw'],
+        ['컴퓨터 CPU 내부에서 연산 결과를 임시로 저장하는 초고속 기억장치', '레지스터 (Register)', 5, 'hw'], ['CPU와 주기억장치(RAM) 사이의 속도 차이를 줄이기 위한 고속 메모리', '캐시 메모리 (Cache)', 4, 'hw'],
+        ['운영체제의 핵심부로 하드웨어 자원과 프로세스를 직접 제어하는 부분', '커널 (Kernel)', 5, 'os']
+      ],
+      nature: [
+        ['곤충의 다리 개수', '6개 (3쌍)', 1, 'count_n'], ['거미의 다리 개수', '8개 (4쌍)', 1, 'count_n'],
+        ['육상 동물 중 목이 가장 길며 기린의 목뼈 개수', '7개 (인간과 동일)', 3, 'count_n'], ['해파리의 몸 성분의 약 95% 이상을 차지하는 물질', '물 (수분)', 1, 'sub'],
+        ['개구리가 알에서 깨어나 올챙이를 거쳐 성체가 되는 과정', '변태 (탈바꿈)', 1, 'bio_proc'], ['조류(새) 중 날개는 있지만 날지 못하고 시속 70km로 달리는 가장 큰 새', '타조', 1, 'animal'],
+        ['남극에 서식하며 날지 못하지만 바닷속을 날아다니듯 헤엄치는 새', '펭귄', 1, 'animal'], ['북극에만 야생으로 서식하며 남극에는 살지 않는 흰색 곰', '북극곰', 1, 'animal'],
+        ['대나무 잎을 주식(99%)으로 삼는 중국 쓰촨성 대표 곰', '자이언트 판다', 1, 'animal'], ['유칼립투스 잎을 먹고 하루 18시간 이상 잠을 자는 호주 유대류', '코알라', 1, 'animal'],
+        ['배에 육아낭(아기 주머니)이 있으며 두 발로 뛰어다니는 호주 대표 동물', '캥거루', 1, 'animal'], ['사막의 배라 불리며 모래바람을 막기 위해 긴 속눈썹과 닫히는 콧구멍을 가진 동물', '낙타', 1, 'animal'],
+        ['조류 중 유일하게 뒤로도 날 수 있으며 꽃의 꿀을 빨아먹는 아주 작은 새', '벌새', 2, 'animal'], ['수컷이 암컷의 배에서 알을 넘겨받아 자신의 육아낭에서 부화시켜 출산하는 어류', '해마', 3, 'animal'],
+        ['어미 뻐꾸기가 다른 새의 둥지에 알을 낳아 대신 키우게 하는 습성', '탁란', 2, 'bio_proc'], ['꿀벌이 동료들에게 꿀이 있는 방향과 거리를 알려주는 행동', '8자 춤 (원형 춤)', 2, 'bio_proc'],
+        ['개미가 땅속에서 길을 잃지 않고 동료들을 이끄는 화학 물질', '페로몬', 2, 'sub'], ['식물이 꽃가루받이(수분)를 한 뒤 씨방이 자라서 되는 부분', '열매 (과실)', 2, 'plant'],
+        ['식물의 줄기에서 물과 무기양분이 이동하는 통로', '물관', 2, 'plant'], ['식물의 잎에서 광합성으로 만들어진 유기양분(포도당)이 이동하는 통로', '체관', 2, 'plant'],
+        ['나뭇가지나 잎을 자르면 드러나는 나무 줄기 단면의 동심원 무늬', '나이테 (연륜)', 1, 'plant'], ['연꽃 잎에 물방울이 스며들지 않고 동그랗게 굴러떨어지는 표면 현상', '연잎 효과 (초소수성)', 3, 'phenom_n'],
+        ['공기 중 질소를 고정하여 땅을 비옥하게 만드는 콩과식물 뿌리의 공생 세균', '뿌리혹박테리아', 4, 'bio_org'], ['해바라기가 어린 시절 해의 움직임을 따라 꽃봉오리를 돌리는 현상', '향일성 (굴광성)', 2, 'phenom_n'],
+        ['지구의 허파라 불리는 세계 최대 열대우림 지역', '아마존 열대우림', 1, 'eco'], ['바다에 플랑크톤이 이상 증식해 바닷물이 붉게 변하며 어패류가 폐사하는 현상', '적조 현상', 2, 'phenom_n'],
+        ['호수나 강에 영양염류가 과다 유입되어 녹조류가 대량 번식하는 현상', '부영양화 (녹조 현상)', 3, 'phenom_n'], ['생물 다양성 보전을 위해 지정된 국제 습지 보호 협약', '람사르 협약', 3, 'treaty'],
+        ['멸종 위기 야생동식물의 국제 거래를 규제하는 협약', 'CITES (사이테스)', 5, 'treaty'], ['반딧불이가 배 끝에서 열 없이 차가운 빛을 내는 화학 반응', '생물 발광 (루시페린 산화)', 3, 'phenom_n'],
+        ['식물이 겨울 추위를 견디기 위해 잎을 떨어뜨리고 생장을 멈추는 상태', '휴면', 2, 'bio_proc'], ['지구상에서 가장 오래 살아남은 "살아있는 화석" 나무 중 하나', '은행나무와 메타세쿼이아', 2, 'plant'],
+        ['생태계 먹이 피라미드에서 가장 아래 단계를 차지하는 생물군', '생산자 (식물·조류)', 2, 'eco'], ['죽은 생물이나 배설물을 분해해 자연으로 돌려보내는 버섯·세균의 생태적 역할', '분해자', 2, 'eco']
+      ]
+    };
+
+    const QUESTION_BANK = {};
+    let TOTAL_GENERATED_COUNT = 0;
+
+    function buildMegaQuestionBank() {
+      Object.keys(CATEGORIES).forEach(catId => {
+        const list = [...(HANDCRAFTED_BANK[catId] || [])];
+        const facts = FACT_SHEETS[catId] || [];
+
+        facts.forEach((fact, idx) => {
+          const [topic, ans, diff, tag] = fact;
+          let sameTagPool = facts.filter((f, i) => i !== idx && f[3] === tag && f[1] !== ans).map(f => f[1]);
+          if (sameTagPool.length < 3) {
+            const fallbackPool = facts.filter((f, i) => i !== idx && f[1] !== ans && !sameTagPool.includes(f[1])).map(f => f[1]);
+            sameTagPool = [...sameTagPool, ...fallbackPool];
+          }
+          const uniqueDistractors = Array.from(new Set(sameTagPool)).sort(() => Math.random() - 0.5).slice(0, 3);
+          if (uniqueDistractors.length === 3) {
+            list.push({
+              type: 'choice',
+              diff,
+              q: `다음 중 '${topic}'에 해당하는 것으로 가장 옳은 것은?`,
+              options: [ans, ...uniqueDistractors],
+              answer: ans,
+              hint: `${CATEGORIES[catId].name} 분야 핵심 개념을 떠올려 보세요!`
+            });
+          }
+        });
+
+        QUESTION_BANK[catId] = list;
+        TOTAL_GENERATED_COUNT += list.length;
+      });
+    }
+    buildMegaQuestionBank();
+
+    // 레전더리 몬스터 전용: 수능 30번 킬러 문항급 초고난도 문제 은행 (난이도: ???)
+    const LEGENDARY_QUESTIONS = [
+      {
+        catId: 'general', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 미적분] 실수 전체에서 미분가능한 함수 f(x)가 f(0)=1, f\'(x) = 2x·f(x)를 만족할 때, f(2)의 값은?',
+        options: ['e⁴', 'e²', '2e⁴', '4e²'],
+        answer: 'e⁴',
+        hint: 'f\'(x)/f(x) = 2x 를 적분하면 ln|f(x)| = x² + C! 초기조건 f(0)=1을 대입하라!'
+      },
+      {
+        catId: 'general', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 확률과 통계] 방정식 x + y + z + w = 12를 만족하는 양의 정수해 (x, y, z, w) 중 x ≥ 3인 순서쌍의 개수는?',
+        options: ['84개', '120개', '56개', '165개'],
+        answer: '84개',
+        hint: 'x=x\'+3, y=y\'+1, z=z\'+1, w=w\'+1 (단, x\',y\',z\',w\' ≥ 0)으로 치환하면 ₄H₆ = ₉C₆!'
+      },
+      {
+        catId: 'general', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 수열] 첫째항이 1이고 공차가 2인 등차수열 {aₙ}에 대하여 Σ(k=1부터 20까지) [1 / (aₖ·aₖ₊₁)]의 값은?',
+        options: ['20 / 41', '19 / 39', '20 / 39', '21 / 41'],
+        answer: '20 / 41',
+        hint: 'aₖ = 2k-1, aₖ₊₁ = 2k+1! 부분분수 1/2 · (1/(2k-1) - 1/(2k+1))로 망원급수 소거!'
+      },
+      {
+        catId: 'general', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 정수론] 7²⁰²⁶을 5로 나누었을 때의 나머지는 얼마인가?',
+        options: ['4', '1', '2', '3'],
+        answer: '4',
+        hint: '7 ≡ 2 (mod 5), 2⁴ = 16 ≡ 1 (mod 5)! 지수 2026을 4로 나눈 나머지를 구하라!'
+      },
+      {
+        catId: 'science', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 물리학Ⅱ] 지면에서 초속 40m/s로 연직 위로 던진 물체가 최고점에 도달한 뒤, 다시 던진 지점까지 돌아오는 데 걸리는 총 시간은? (중력가속도 g = 10m/s²)',
+        options: ['8초', '4초', '6초', '10초'],
+        answer: '8초',
+        hint: 'v = v₀ - gt = 0 에서 최고점 도달 시간 t = 4초! 올라가는 시간과 내려오는 시간은 같다!'
+      },
+      {
+        catId: 'science', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 화학Ⅱ] 25°C에서 pH = 3인 강산 수용액 10mL에 증류수를 가하여 전체 부피를 1,000mL(1L)로 묽혔을 때, 용액의 pH는?',
+        options: ['5', '4', '6', '3.01'],
+        answer: '5',
+        hint: '부피가 100배(10²배) 증가했으므로 수소 이온 농도 [H₃O⁺]는 10⁻³M에서 10⁻⁵M로 감소!'
+      },
+      {
+        catId: 'nature', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 생명과학Ⅱ] 하디-바인베르크 평형이 유지되는 어떤 집단에서 열성 형질(aa)의 빈도가 9%(0.09)일 때, 이형접합자(Aa) 개체수의 비율은?',
+        options: ['42% (0.42)', '49% (0.49)', '21% (0.21)', '30% (0.30)'],
+        answer: '42% (0.42)',
+        hint: 'q² = 0.09 → 열성 대립유전자 빈도 q = 0.3, 우성 빈도 p = 0.7! 이형접합자 빈도는 2pq!'
+      },
+      {
+        catId: 'tech', type: 'choice', diff: 99,
+        q: '[절대영역 · 계산복잡도] 점화식 T(n) = 2T(n/2) + n log₂n (T(1)=1)을 만족하는 알고리즘의 점근적 시간 복잡도 Θ는?',
+        options: ['Θ(n log² n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n² log n)'],
+        answer: 'Θ(n log² n)',
+        hint: '마스터 정리(Master Theorem) Case 2 확장형: 재귀 트리 깊이 log₂n 각 레벨마다 n log₂n 연산!'
+      },
+      {
+        catId: 'tech', type: 'choice', diff: 99,
+        q: '[절대영역 · 디지털논리] 2의 보수(Two\'s Complement) 표현법을 사용하는 8비트 부호 있는 정수(Signed Int8)로 나타낼 수 있는 최솟값과 최댓값은?',
+        options: ['-128 ~ +127', '-127 ~ +128', '-256 ~ +255', '-128 ~ +128'],
+        answer: '-128 ~ +127',
+        hint: '부호 비트 1비트를 제외한 7비트 조합으로 10000000₂ = -2⁷, 01111111₂ = 2⁷ - 1!'
+      },
+      {
+        catId: 'general', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 경제학] 어떤 재화의 수요함수 Qd = 100 - 2P, 공급함수 Qs = -20 + 4P일 때, 균형 가격(P*)과 균형 거래량(Q*)의 곱(P* × Q*)은?',
+        options: ['1,200', '1,000', '1,600', '800'],
+        answer: '1,200',
+        hint: 'Qd = Qs 연립방정식: 100 - 2P = -20 + 4P → 6P = 120 → P* = 20, Q* = 60!'
+      },
+      {
+        catId: 'history', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 한국사 사료] “신라 말 호족이 스스로 성주·장군이라 칭하고, 선종과 풍수지리설이 유행하며 6두품이 개혁을 도모하였다.” 이 시기 이후 후삼국 통일 과정의 사건을 순서대로 옳게 나열한 것은?',
+        options: [
+          '후백제 건국(900) → 고려 건국(918) → 공산 전투(927) → 일리천 전투(936)',
+          '고려 건국(918) → 후백제 건국(900) → 일리천 전투(936) → 공산 전투(927)',
+          '후백제 건국(900) → 공산 전투(927) → 고려 건국(918) → 일리천 전투(936)',
+          '고려 건국(918) → 공산 전투(927) → 후백제 건국(900) → 일리천 전투(936)'
+        ],
+        answer: '후백제 건국(900) → 고려 건국(918) → 공산 전투(927) → 일리천 전투(936)',
+        hint: '견훤(900) → 궁예(901) → 왕건(918) → 대구 공산 패배(927) → 고창 승리(930) → 신라 항복(935) → 일리천(936)!'
+      },
+      {
+        catId: 'literature', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 언어와 매체] 중세 국어 ‘나랏말ᄊᆞ미 듕귁에 달아’에서 ‘나랏’의 ‘ㅅ’과 ‘말ᄊᆞ미’에 쓰인 문법적 표기 원리에 대한 설명으로 옳은 것은?',
+        options: [
+          '‘ㅅ’은 무정 명사 뒤 관형격 조사이며, ‘말ᄊᆞ미’는 이어적기(연철)가 적용되었다',
+          '‘ㅅ’은 유정 명사 뒤 주격 조사이며, ‘말ᄊᆞ미’는 끊어적기(분철)가 적용되었다',
+          '‘ㅅ’은 목적격 조사이며, ‘말ᄊᆞ미’는 거듭적기(중철)가 적용되었다',
+          '‘ㅅ’은 호격 조사이며, ‘듕귁에’의 ‘에’는 주격 조사로 쓰였다'
+        ],
+        answer: '‘ㅅ’은 무정 명사 뒤 관형격 조사이며, ‘말ᄊᆞ미’는 이어적기(연철)가 적용되었다',
+        hint: '나라(무정 명사) + ㅅ(관형격 조사) / 말ᄊᆞᆷ + 이(주격 조사) → 소리 나는 대로 연철 표기!'
+      },
+      {
+        catId: 'geography', type: 'choice', diff: 99,
+        q: '[수능 30번급 · 세계지리] 동경 135°(UTC+9)를 표준시로 사용하는 서울에서 1월 10일 오전 11시에 출발한 비행기가 14시간을 비행하여 서경 75°(UTC-5)인 뉴욕에 도착했을 때, 뉴욕의 현지 시각은?',
+        options: ['1월 10일 오전 11시', '1월 11일 오전 1시', '1월 10일 오후 11시', '1월 9일 오후 9시'],
+        answer: '1월 10일 오전 11시',
+        hint: '경도 차 135° + 75° = 210° → 시차 14시간(서울이 14시간 빠름)! 비행시간 14시간과 시차 -14시간이 정확히 상쇄!'
+      },
+      {
+        catId: 'people', type: 'choice', diff: 99,
+        q: '[절대영역 · 수리철학] 1931년 “자연수 산술을 포함하는 무모순적인 공리계 내에는 증명도 반증도 불가능한 명제가 반드시 존재한다”는 불완전성 정리를 증명한 논리학자는?',
+        options: ['쿠르트 괴델', '다비트 힐베르트', '버트런드 러셀', '고틀로프 프레게'],
+        answer: '쿠르트 괴델',
+        hint: '힐베르트 프로그램의 완전성 꿈을 산산조각 낸 20세기 최고의 수리논리학자!'
+      },
+      {
+        catId: 'art', type: 'choice', diff: 99,
+        q: '[절대영역 · 화성학] 평균율(12-TET)에서 완전5도(7반음)의 주파수 비는 2^(7/12) ≈ 1.4983으로, 순정률의 완전5도 주파수 비(3/2 = 1.5)와 미세한 차이가 난다. 이처럼 완전5도를 12번 쌓았을 때 7옥타브(2⁷ = 128)와 일치하지 않고 남는 미세 음정을 뜻하는 용어는?',
+        options: ['피타고라스 콤마 (Pythagorean Comma)', '신토닉 콤마 (Syntonic Comma)', '트라이톤 (Tritone)', '엔하모닉 (Enharmonic)'],
+        answer: '피타고라스 콤마 (Pythagorean Comma)',
+        hint: '(3/2)¹² ÷ 2⁷ = 531441 / 524288 ≈ 1.01364 (약 23.46센트)!'
+      }
+    ];
+    TOTAL_GENERATED_COUNT += LEGENDARY_QUESTIONS.length;
+
+    const SHOP_ITEMS = [
+      { id: 'potion', name: '회복 물약', desc: 'HP +2 회복', basePrice: 90 },
+      { id: 'maxhp', name: '생명의 영혼', desc: '최대 HP +1 & 회복', basePrice: 180 },
+      { id: 'hint', name: '오답 제거권', desc: '오답 선지 최대 2개 제거', basePrice: 75 },
+      { id: 'reroll', name: '문제 교체권', desc: '다른 문제로 변경', basePrice: 65 },
+      { id: 'crit', name: '필살의 검기', desc: '다음 정답 2배 피해', basePrice: 110 }
+    ];
+
+    /* ========================================================================
+       5. 다회차 중복 방지 히스토리 & 4지선다 셔플 유틸리티
+       ======================================================================== */
+    const HISTORY_KEY = 'quiz_hunter_seen_questions_v3';
+    function loadGlobalSeenIds() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function recordGlobalSeenId(uid) {
+      try {
+        let arr = loadGlobalSeenIds();
+        arr = arr.filter(id => id !== uid);
+        arr.push(uid);
+        if (arr.length > 850) arr = arr.slice(arr.length - 850);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function shuffleOptionsQuestion(qObj) {
+      if (!qObj || qObj.type !== 'choice' || !Array.isArray(qObj.options)) {
+        return { ...qObj };
+      }
+      const arr = [...qObj.options];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return {
+        ...qObj,
+        options: arr
+      };
+    }
+
+    /* ========================================================================
+       6. 게임 상태 관리 & 인트로 타자기 컷신
+       ======================================================================== */
+    const State = {
+      screen: 'title', // 'title' | 'intro' | 'legendary_warning' | 'battle' | 'devil_gamble' | 'shop_quiz' | 'shop' | 'ending' | 'gameover'
+      playerName: '',
+      isParkSeyoonMode: false,
+      endlessMode: false,
+      wave: 1,
+      hp: 6,
+      maxHp: 6,
+      gold: 30,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      mana: 0, // 0 ~ 100 (마나 게이지)
+      solvedCount: 0,
+      titleError: '',
+
+      introLines: [],
+      introCurrentText: '',
+      introLineIdx: 0,
+      introDone: false,
+
+      warningText: '',
+      warningDone: false,
+      pendingLegendaryData: null,
+
+      inv: { hint: 1, reroll: 1, crit: 0 },
+      critActive: false,
+
+      monster: null,
+      question: null,
+      usedQuestionIds: new Set(),
+      globalSeenIds: loadGlobalSeenIds(),
+
+      actionTab: 'none', // 'none' | 'item' | 'mana'
+      battleLog: '',
+      feedback: null,
+      eliminatedOpts: [],
+      hintShown: false,
+
+      // 악마 몬스터 동전 베팅 상태
+      gambleBet: 10,
+      gambleChoice: null,
+      gambleResult: null,
+
+      // 5의 배수 상점 5문제 할인 퀴즈 상태
+      shopStep: 0,
+      shopCorrectCount: 0,
+      shopDiscount: 0,
+      shopQuestion: null,
+      shopFeedback: null,
+      shopLog: '',
+
+      // 도감 & 모달
+      codexOpen: false,
+      codexChoiceOpen: false,
+      codexChoiceTriggered: false,
+      forceNextLegendary: false,
+      parkAlertMsg: null,
+      defeatedByCat: {},
+      toastMsg: ''
+    };
+
+    let introTimer = null;
+    let toastTimer = null;
+
+    function clearIntroTimer() {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+    }
+
+    function showToast(msg) {
+      State.toastMsg = msg;
+      render();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        State.toastMsg = '';
+        render();
+      }, 2400);
+    }
+
+    function getWrongHpPenalty(waveNum, isLegendary) {
+      let basePenalty = 1;
+      if (waveNum >= 61) basePenalty = 4;
+      else if (waveNum >= 36) basePenalty = 3;
+      else if (waveNum >= 16) basePenalty = 2;
+      else basePenalty = 1;
+      return isLegendary ? Math.max(2, basePenalty) : basePenalty;
+    }
+
+    function getWrongGoldPenalty(waveNum, currentGold, isLegendary) {
+      if (currentGold <= 0) return 0;
+      const base = 4 + Math.floor(waveNum / 10) * 2 + (isLegendary ? 4 : 0);
+      return Math.min(currentGold, Math.min(18, base));
+    }
+
+    function checkCodexCompletionAndTrigger() {
+      const catKeys = Object.keys(CATEGORIES);
+      const isComplete = catKeys.every(k => (State.defeatedByCat[k] || 0) >= 1);
+      if (isComplete && !State.codexChoiceTriggered && !State.isParkSeyoonMode) {
+        State.codexChoiceTriggered = true;
+        State.codexChoiceOpen = true;
+        SoundEngine.legendaryAppear();
+      }
+    }
+
+    function resolveCodexChoice(meetLegendary) {
+      SoundEngine.select();
+      State.codexChoiceOpen = false;
+      if (meetLegendary) {
+        State.forceNextLegendary = true;
+        showToast('* 운명이 뒤틀린다! 다음 전투 웨이브에 [레전더리 몬스터]가 강림한다!');
+      } else {
+        showToast('* 도감 완성을 기념하며 조용히 다음 모험을 이어갑니다.');
+      }
+      render();
+    }
+
+    function closeParkAlert() {
+      SoundEngine.select();
+      State.parkAlertMsg = null;
+      render();
+    }
+
+    function startNewGame(withIntro = true) {
+      SoundEngine.init();
+      clearIntroTimer();
+      State.pendingLegendaryData = null;
+
+      const inputEl = document.getElementById('player-name-input');
+      const rawVal = inputEl ? inputEl.value.trim() : State.playerName.trim();
+
+      if (!rawVal) {
+        SoundEngine.wrong();
+        State.titleError = '* 이름 입력하는 것도 까먹냐?! 도전자 이름을 제대로 적고 오너라!';
+        render();
+        setTimeout(() => {
+          const el = document.getElementById('player-name-input');
+          if (el) el.focus();
+        }, 20);
+        return;
+      }
+
+      State.titleError = '';
+      State.playerName = rawVal.slice(0, 12);
+      State.isParkSeyoonMode = (State.playerName === '박세윤');
+      State.endlessMode = false;
+
+      State.wave = 1;
+      State.hp = 6;
+      State.maxHp = 6;
+      State.gold = 30;
+      State.score = 0;
+      State.combo = 0;
+      State.maxCombo = 0;
+      State.mana = 0;
+      State.solvedCount = 0;
+      State.inv = { hint: 1, reroll: 1, crit: 0 };
+      State.critActive = false;
+      State.usedQuestionIds.clear();
+      State.globalSeenIds = loadGlobalSeenIds();
+      State.actionTab = 'none';
+      State.feedback = null;
+      State.eliminatedOpts = [];
+      State.hintShown = false;
+      State.codexOpen = false;
+      State.codexChoiceOpen = false;
+      State.codexChoiceTriggered = false;
+      State.forceNextLegendary = false;
+      State.parkAlertMsg = null;
+      State.defeatedByCat = {};
+
+      if (!withIntro) {
+        SoundEngine.select();
+        spawnWave(1);
+        return;
+      }
+
+      State.screen = 'intro';
+      State.introLines = State.isParkSeyoonMode
+        ? [
+            `* 천재 박세윤이 친히 지식의 던전에 강림했습니다..`,
+            `* [이스터에그 발동] 모든 관문에서 레전더리 몬스터만 출현합니다!`
+          ]
+        : [
+            `* ${State.playerName}은(는) 지식을 찾으러 던전으로 들어갑니다..`
+          ];
+      State.introLineIdx = 0;
+      State.introCurrentText = '';
+      State.introDone = false;
+      SoundEngine.stopBgm();
+      render();
+
+      let charIdx = 0;
+      function typeNextChar() {
+        if (State.screen !== 'intro') return;
+        const currentLine = State.introLines[State.introLineIdx];
+        if (charIdx < currentLine.length) {
+          const ch = currentLine[charIdx];
+          State.introCurrentText += ch;
+          charIdx += 1;
+          if (ch.trim() !== '') SoundEngine.blip(390 + State.introLineIdx * 60);
+          render();
+          introTimer = setTimeout(typeNextChar, 42);
+        } else {
+          if (State.introLineIdx < State.introLines.length - 1) {
+            State.introLineIdx += 1;
+            State.introCurrentText += '\n\n';
+            charIdx = 0;
+            introTimer = setTimeout(typeNextChar, 380);
+          } else {
+            State.introDone = true;
+            render();
+            introTimer = setTimeout(() => {
+              if (State.screen === 'intro') spawnWave(1);
+            }, 850);
+          }
+        }
+      }
+      typeNextChar();
+    }
+
+    function skipIntro() {
+      if (State.screen !== 'intro') return;
+      clearIntroTimer();
+      SoundEngine.select();
+      spawnWave(1);
+    }
+
+    function triggerLegendaryIntro(waveNum, randKey, fromCodex) {
+      clearIntroTimer();
+      const legQ = drawQuestion(randKey, 'legendary', null);
+      const legCat = CATEGORIES[legQ.catId] || CATEGORIES[randKey];
+      const monsterObj = {
+        name: `☠ 레전더리: 심연의 지식 초월자`,
+        cat: legCat,
+        sprite: 'legendary',
+        hp: 1,
+        maxHp: 1,
+        isBoss: false,
+        isGoblin: false,
+        isLegendary: true,
+        special: null,
+        gold: (fromCodex ? 350 : (State.isParkSeyoonMode ? 180 : 250)) + waveNum * 4,
+        score: (fromCodex ? 3000 : (State.isParkSeyoonMode ? 1500 : 2000)) + waveNum * 40,
+        quote: fromCodex
+          ? `"10개 분야의 도감을 모두 정복한 자여... 나의 절대영역 문제로 진정한 천재임을 증명하라!"`
+          : (State.isParkSeyoonMode
+            ? `"역시 천재 박세윤인가... 최고 난이도의 절대영역 문제로 맞이하마!"`
+            : `"나의 영역에 발을 들인 대가를 치러라... 단 한 문제로 끝내주마!"`)
+      };
+      const logMsg = fromCodex
+        ? `* [도감 완성 보상] 차원이 일그러지며 [레전더리 몬스터]가 강림했다!`
+        : (State.isParkSeyoonMode
+          ? `* [박세윤 모드] 차원이 일그러지며 [레전더리 몬스터]가 강림했다!`
+          : `* 경고!! 차원이 일그러지며 [레전더리 몬스터]가 강림했다!`);
+
+      State.pendingLegendaryData = { monster: monsterObj, question: legQ, battleLog: logMsg };
+      State.screen = 'legendary_warning';
+      State.warningText = '';
+      State.warningDone = false;
+      SoundEngine.stopBgm();
+      SoundEngine.legendaryAppear();
+      render();
+
+      const fullWarning = '* 어디선가 엄청난 문제의 기운이 느껴진다..';
+      let idx = 0;
+      function typeWarning() {
+        if (State.screen !== 'legendary_warning') return;
+        if (idx < fullWarning.length) {
+          const ch = fullWarning[idx];
+          State.warningText += ch;
+          idx += 1;
+          if (ch.trim() !== '') SoundEngine.blip(220);
+          render();
+          introTimer = setTimeout(typeWarning, 52);
+        } else {
+          State.warningDone = true;
+          render();
+          introTimer = setTimeout(() => {
+            if (State.screen === 'legendary_warning') enterLegendaryBattle();
+          }, 950);
+        }
+      }
+      typeWarning();
+    }
+
+    function enterLegendaryBattle() {
+      if (State.screen !== 'legendary_warning' || !State.pendingLegendaryData) return;
+      clearIntroTimer();
+      const data = State.pendingLegendaryData;
+      State.pendingLegendaryData = null;
+      State.monster = data.monster;
+      State.question = data.question;
+      State.battleLog = data.battleLog;
+      State.screen = 'battle';
+      SoundEngine.startBgm('legendary', false);
+      render();
+    }
+
+    function getTargetDifficulty(waveNum, forceType = 'normal') {
+      if (forceType === 'legendary') return { min: 99, max: 99 };
+      if (forceType === 'shop') return { min: 7, max: 10 };
+      if (forceType === 'boss') {
+        const center = Math.min(10, 4 + Math.floor(waveNum / 4));
+        return { min: Math.max(3, center - 1), max: 10 };
+      }
+      if (waveNum <= 3) return { min: 1, max: 2 };
+      if (waveNum <= 7) return { min: 2, max: 4 };
+      if (waveNum <= 14) return { min: 3, max: 6 };
+      if (waveNum <= 24) return { min: 5, max: 8 };
+      if (waveNum <= 35) return { min: 6, max: 9 };
+      return { min: 7, max: 10 };
+    }
+
+    function drawQuestion(catId, forceType = 'normal', excludeQText = null) {
+      if (forceType === 'legendary') {
+        const legWithId = LEGENDARY_QUESTIONS.map((item, idx) => ({
+          ...item,
+          uid: `legendary_${idx}`,
+          catId: item.catId || catId
+        }));
+        let pool = legWithId.filter(item => !State.usedQuestionIds.has(item.uid) && item.q !== excludeQText);
+        if (pool.length === 0) {
+          pool = legWithId.filter(item => item.q !== excludeQText);
+        }
+        if (pool.length === 0) pool = legWithId;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        State.usedQuestionIds.add(chosen.uid);
+        recordGlobalSeenId(chosen.uid);
+        return shuffleOptionsQuestion(chosen);
+      }
+
+      const list = QUESTION_BANK[catId] || QUESTION_BANK.general;
+      const { min, max } = getTargetDifficulty(State.wave, forceType);
+
+      const withIds = list.map((item, idx) => ({
+        ...item,
+        uid: `${catId}_${idx}`,
+        catId
+      }));
+
+      let pool = withIds.filter(item =>
+        item.diff >= min && item.diff <= max &&
+        !State.usedQuestionIds.has(item.uid) &&
+        !State.globalSeenIds.includes(item.uid) &&
+        item.q !== excludeQText
+      );
+
+      if (pool.length === 0) {
+        pool = withIds.filter(item =>
+          item.diff >= min && item.diff <= max &&
+          !State.usedQuestionIds.has(item.uid) &&
+          item.q !== excludeQText
+        );
+      }
+
+      if (pool.length === 0) {
+        pool = withIds.filter(item =>
+          !State.usedQuestionIds.has(item.uid) &&
+          item.q !== excludeQText
+        );
+      }
+
+      if (pool.length === 0) {
+        pool = withIds.filter(item => item.q !== excludeQText);
+      }
+      if (pool.length === 0) pool = withIds;
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      State.usedQuestionIds.add(chosen.uid);
+      recordGlobalSeenId(chosen.uid);
+      return shuffleOptionsQuestion(chosen);
+    }
+
+    function spawnWave(waveNum) {
+      State.wave = waveNum;
+      State.feedback = null;
+      State.eliminatedOpts = [];
+      State.hintShown = false;
+
+      // 5의 배수 웨이브(10의 배수 보스 웨이브 제외: 5, 15, 25...): 약 45% 확률로 악마 몬스터 동전 내기 이벤트, 미등장 시 상점 직행(0G면 자동 스킵)
+      if (waveNum % 5 === 0 && waveNum % 10 !== 0) {
+        if (State.gold > 0 && Math.random() < 0.45) {
+          State.screen = 'devil_gamble';
+          State.gambleBet = Math.min(Math.max(10, Math.floor(State.gold / 2)), State.gold);
+          State.gambleChoice = null;
+          State.gambleResult = null;
+          SoundEngine.startBgm('devil', false);
+          render();
+        } else if (State.gold <= 0) {
+          spawnWave(waveNum + 1);
+          showToast(`* [WAVE ${waveNum}] 보유 골드가 0G라 상점을 스킵하고 다음 라운드로 넘어갑니다!`);
+        } else {
+          startShopQuizStage();
+          State.shopLog = `* [WAVE ${waveNum}] 악마 딜러가 자리를 비웠다! 바로 상점 주인장의 5문제 할인 시험 시작!`;
+          render();
+        }
+        return;
+      }
+
+      const catKeys = Object.keys(CATEGORIES);
+      const randKey = catKeys[Math.floor(Math.random() * catKeys.length)];
+      const cat = CATEGORIES[randKey];
+      const isHotCombo = State.combo >= 3;
+
+      // 0) 닉네임 '박세윤' 이스터에그 또는 도감 완성 [Y] 보상: 레전더리 몬스터 강제 출현
+      if (State.isParkSeyoonMode || State.forceNextLegendary) {
+        const fromCodex = State.forceNextLegendary && !State.isParkSeyoonMode;
+        State.forceNextLegendary = false;
+        triggerLegendaryIntro(waveNum, randKey, fromCodex);
+        return;
+      }
+
+      // 1) 10웨이브마다 보스 몬스터
+      if (waveNum % 10 === 0) {
+        const bossName = cat.bosses[Math.floor(Math.random() * cat.bosses.length)];
+        const bossHp = Math.min(7, 3 + Math.floor(waveNum / 12));
+        State.monster = {
+          name: `★ ${bossName}`,
+          cat,
+          sprite: 'boss',
+          hp: bossHp,
+          maxHp: bossHp,
+          isBoss: true,
+          isGoblin: false,
+          isLegendary: false,
+          special: null,
+          gold: 55 + waveNum * 4,
+          score: 500 + waveNum * 30,
+          quote: `"크하하! [${cat.name}]의 지배자인 나를 꺾을 수 있을까?"`
+        };
+        State.question = drawQuestion(randKey, 'boss', null);
+        State.battleLog = `* 보스 출현! [${State.monster.name}]이(가) 길을 가로막는다!`;
+        State.screen = 'battle';
+        SoundEngine.startBgm('boss', false);
+        render();
+        return;
+      }
+
+      // 2) 일반 전투 시 약 10% 확률로 1회성 초고난도 레전더리 몬스터 난입
+      if (waveNum >= 3 && Math.random() < 0.10) {
+        triggerLegendaryIntro(waveNum, randKey, false);
+        return;
+      }
+
+      // 3) 보물 고블린 (약 6% 확률로 희귀 출현)
+      if (waveNum >= 3 && Math.random() < 0.06) {
+        State.monster = {
+          name: `황금 보물 고블린`,
+          cat,
+          sprite: 'goblin',
+          hp: 1,
+          maxHp: 1,
+          isBoss: false,
+          isGoblin: true,
+          isLegendary: false,
+          special: null,
+          gold: 40 + waveNum * 2,
+          score: 250,
+          quote: `"히히힉! 내 황금 자루를 빼앗으려면 퀴즈를 맞혀봐라!"`
+        };
+        State.question = drawQuestion(randKey, 'normal', null);
+        State.battleLog = `* 야생의 [${State.monster.name}]이(가) 반짝이며 나타났다!`;
+        State.screen = 'battle';
+        SoundEngine.startBgm('battle', isHotCombo);
+        render();
+        return;
+      }
+
+      // 4) 일반 몬스터 출현 (초반 몬스터 HP 하향: 1~6W는 1HP, 7~15W는 2HP, 16W+는 3HP)
+      const baseMon = cat.monsters[Math.floor(Math.random() * cat.monsters.length)];
+      let monHp = 1;
+      if (waveNum >= 16) monHp = 3;
+      else if (waveNum >= 7) monHp = 2;
+
+      const prefixes = [
+        { tag: '', mult: 1, extraHp: 0, special: null },
+        { tag: '분노한 ', mult: 1.3, extraHp: 0, special: 'rage' },
+        { tag: '철갑의 ', mult: 1.4, extraHp: 1, special: 'armor' }
+      ];
+      const pref = waveNum >= 6 ? prefixes[Math.floor(Math.random() * prefixes.length)] : prefixes[0];
+
+      State.monster = {
+        name: `${pref.tag}${baseMon}`,
+        cat,
+        sprite: cat.id,
+        hp: monHp + pref.extraHp,
+        maxHp: monHp + pref.extraHp,
+        isBoss: false,
+        isGoblin: false,
+        isLegendary: false,
+        special: pref.special,
+        gold: Math.round((12 + waveNum * 2) * pref.mult),
+        score: Math.round((100 + waveNum * 15) * pref.mult),
+        quote: cat.quote
+      };
+      State.question = drawQuestion(randKey, 'normal', null);
+      State.battleLog = `* [${cat.name}] 분야의 ${State.monster.name}이(가) 나타났다!`;
+      State.screen = 'battle';
+      SoundEngine.startBgm('battle', isHotCombo);
+      render();
+    }
+
+    /* ========================================================================
+       7. 악마 몬스터 동전 베팅 & 5웨이브 상점 할인 퀴즈 로직
+       ======================================================================== */
+    function setGambleChoice(side) {
+      if (State.gambleResult) return;
+      SoundEngine.select();
+      State.gambleChoice = side;
+      render();
+    }
+
+    function adjustGambleBet(amount) {
+      if (State.gambleResult) return;
+      SoundEngine.select();
+      if (amount === 'all') {
+        State.gambleBet = State.gold;
+      } else {
+        State.gambleBet = Math.max(1, Math.min(State.gold, State.gambleBet + amount));
+      }
+      render();
+    }
+
+    function flipDevilCoin() {
+      if (State.gambleResult || !State.gambleChoice) return;
+      if (State.gold <= 0) {
+        startShopQuizStage();
+        return;
+      }
+      const bet = Math.max(1, Math.min(State.gold, State.gambleBet));
+      SoundEngine.coinFlip();
+
+      const outcome = Math.random() < 0.5 ? 'HEAD' : 'TAIL';
+      const isWin = outcome === State.gambleChoice;
+
+      if (isWin) {
+        State.gold += bet;
+        State.score += bet * 5;
+        setTimeout(() => SoundEngine.correct(), 350);
+      } else {
+        State.gold = Math.max(0, State.gold - bet);
+        setTimeout(() => SoundEngine.wrong(), 350);
+      }
+
+      State.gambleResult = {
+        outcome,
+        outcomeLabel: outcome === 'HEAD' ? '앞면 (HEAD)' : '뒷면 (TAIL)',
+        isWin,
+        bet
+      };
+      render();
+    }
+
+    function startShopQuizStage() {
+      SoundEngine.select();
+      if (State.gold <= 0) {
+        if (State.wave === 100 && !State.endlessMode) {
+          SoundEngine.kill();
+          State.screen = 'ending';
+          render();
+          return;
+        }
+        const skippedWave = State.wave;
+        spawnWave(skippedWave + 1);
+        showToast(`* [WAVE ${skippedWave}] 보유 골드가 0G라 상점 퀴즈와 상점을 스킵하고 다음 라운드로 넘어갑니다!`);
+        return;
+      }
+
+      State.screen = 'shop_quiz';
+      State.shopStep = 0;
+      State.shopCorrectCount = 0;
+      State.shopDiscount = 0;
+      State.shopFeedback = null;
+      State.shopLog = `* 상점 주인장: "고난도 5문제를 풀면 1문제당 10%씩(최대 50%) 할인해 주지!"`;
+      SoundEngine.startBgm('shop', false);
+      loadNextShopQuestion();
+      render();
+    }
+
+    function loadNextShopQuestion() {
+      const catKeys = Object.keys(CATEGORIES);
+      const randKey = catKeys[Math.floor(Math.random() * catKeys.length)];
+      State.shopQuestion = drawQuestion(randKey, 'shop', State.shopQuestion ? State.shopQuestion.q : null);
+      State.shopFeedback = null;
+    }
+
+    function submitShopQuizAnswer(userAns) {
+      if (State.shopFeedback) return;
+      const q = State.shopQuestion;
+      const cleanUser = String(userAns).trim().toLowerCase().replace(/\s+/g, '');
+      let isCorrect = false;
+
+      if (q.type === 'short') {
+        isCorrect = (q.answers || []).some(a => a.toLowerCase().replace(/\s+/g, '') === cleanUser);
+      } else {
+        isCorrect = (String(q.answer).trim().toLowerCase().replace(/\s+/g, '') === cleanUser);
+      }
+
+      State.shopStep += 1;
+      if (isCorrect) {
+        SoundEngine.correct();
+        State.shopCorrectCount += 1;
+        State.shopDiscount = Math.min(50, State.shopCorrectCount * 10);
+        State.score += 150;
+        State.shopFeedback = {
+          isCorrect: true,
+          userAns,
+          correctAns: q.type === 'short' ? q.answers[0] : q.answer
+        };
+        State.shopLog = `* 정답! 현재 상점 할인율 ${State.shopDiscount}% 달성! (${State.shopStep}/5)`;
+      } else {
+        SoundEngine.wrong();
+        State.shopFeedback = {
+          isCorrect: false,
+          userAns,
+          correctAns: q.type === 'short' ? q.answers[0] : q.answer
+        };
+        State.shopLog = `* 오답! 정답은 [${State.shopFeedback.correctAns}]! (현재 할인율 ${State.shopDiscount}%)`;
+      }
+      render();
+    }
+
+    function nextShopQuizStep() {
+      SoundEngine.select();
+      if (State.shopStep >= 5) {
+        State.screen = 'shop';
+        render();
+      } else {
+        loadNextShopQuestion();
+        render();
+      }
+    }
+
+    function buyShopItem(itemId) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      const finalPrice = Math.max(5, Math.round(item.basePrice * (1 - State.shopDiscount / 100)));
+
+      if (State.gold < finalPrice) {
+        SoundEngine.wrong();
+        showToast('* 골드가 부족합니다!');
+        return;
+      }
+
+      if (item.id === 'potion') {
+        if (State.hp >= State.maxHp) {
+          SoundEngine.wrong();
+          showToast('* 이미 체력이 가득 차 있습니다!');
+          return;
+        }
+        State.gold -= finalPrice;
+        State.hp = Math.min(State.maxHp, State.hp + 2);
+        SoundEngine.heal();
+        showToast('* 회복 물약 구매! HP +2 회복!');
+      } else if (item.id === 'maxhp') {
+        State.gold -= finalPrice;
+        State.maxHp += 1;
+        State.hp = Math.min(State.maxHp, State.hp + 2);
+        SoundEngine.heal();
+        showToast('* 생명의 영혼 구매! 최대 HP +1 증가!');
+      } else if (item.id === 'hint') {
+        State.gold -= finalPrice;
+        State.inv.hint += 1;
+        SoundEngine.buy();
+        showToast('* 오답 제거권을 획득했습니다!');
+      } else if (item.id === 'reroll') {
+        State.gold -= finalPrice;
+        State.inv.reroll += 1;
+        SoundEngine.buy();
+        showToast('* 문제 교체권을 획득했습니다!');
+      } else if (item.id === 'crit') {
+        State.gold -= finalPrice;
+        State.inv.crit += 1;
+        SoundEngine.buy();
+        showToast('* 필살의 검기를 획득했습니다!');
+      }
+      render();
+    }
+
+    function leaveShop() {
+      SoundEngine.select();
+      if (State.wave === 100 && !State.endlessMode) {
+        SoundEngine.kill();
+        State.screen = 'ending';
+        render();
+        return;
+      }
+      spawnWave(State.wave + 1);
+    }
+
+    function continueEndlessMode() {
+      SoundEngine.select();
+      State.endlessMode = true;
+      spawnWave(101);
+      showToast('* 무한 모드(ENDLESS) 돌입! 기록을 유지한 채 끝없이 도전합니다!');
+    }
+
+    /* ========================================================================
+       8. 전투 정답 판정 & 아이템 / MANA 스킬 로직
+       ======================================================================== */
+    function submitAnswer(userAns) {
+      if (State.screen !== 'battle' || State.feedback) return;
+
+      const q = State.question;
+      const m = State.monster;
+      const cleanUser = String(userAns).trim().toLowerCase().replace(/\s+/g, '');
+
+      let isCorrect = false;
+      if (q.type === 'short') {
+        isCorrect = (q.answers || []).some(a => a.toLowerCase().replace(/\s+/g, '') === cleanUser);
+      } else {
+        isCorrect = (String(q.answer).trim().toLowerCase().replace(/\s+/g, '') === cleanUser);
+      }
+
+      State.actionTab = 'none';
+
+      if (isCorrect) {
+        State.solvedCount += 1;
+        State.combo += 1;
+        if (State.combo > State.maxCombo) State.maxCombo = State.combo;
+
+        const manaGain = m.isLegendary ? 25 : 12;
+        State.mana = Math.min(100, State.mana + manaGain);
+
+        let dmg = 1;
+        if (State.critActive) {
+          dmg = 2;
+          State.critActive = false;
+        }
+
+        m.hp = Math.max(0, m.hp - dmg);
+        const comboBonus = Math.min(2.5, 1 + (State.combo - 1) * 0.15);
+        const pts = Math.round((m.isLegendary ? 400 : 120) * comboBonus * dmg);
+        State.score += pts;
+
+        if (m.hp === 0) {
+          SoundEngine.kill();
+          State.gold += m.gold;
+          State.score += m.score;
+          const catId = m.cat.id;
+          State.defeatedByCat[catId] = (State.defeatedByCat[catId] || 0) + 1;
+
+          if (m.isBoss) {
+            State.hp = Math.min(State.maxHp, State.hp + 1);
+          }
+
+          if (m.isLegendary) {
+            State.battleLog = `* 경이롭다!! [레전더리 몬스터]를 단 한 방에 격파했다!! (+${m.gold}G, +${pts + m.score}점)`;
+          } else {
+            State.battleLog = `* 승리! [${m.name}]을(를) 처치했다! (+${m.gold}G, +${pts + m.score}점)`;
+          }
+          checkCodexCompletionAndTrigger();
+        } else {
+          SoundEngine.hitMonster();
+          State.battleLog = `* 명중! ${m.name}에게 ${dmg} 피해! ${m.cat.banterHit}`;
+        }
+
+        State.feedback = {
+          isCorrect: true,
+          userAns,
+          correctAns: q.type === 'short' ? q.answers[0] : q.answer,
+          killed: m.hp === 0
+        };
+      } else {
+        SoundEngine.wrong();
+        State.combo = 0;
+        State.critActive = false;
+
+        const dmgTaken = getWrongHpPenalty(State.wave, m.isLegendary);
+        const goldLost = getWrongGoldPenalty(State.wave, State.gold, m.isLegendary);
+        State.hp = Math.max(0, State.hp - dmgTaken);
+        State.gold = Math.max(0, State.gold - goldLost);
+
+        const appEl = document.getElementById('app');
+        if (appEl) {
+          appEl.classList.remove('screen-shake');
+          void appEl.offsetWidth;
+          appEl.classList.add('screen-shake');
+        }
+
+        const goldLossTxt = goldLost > 0 ? `, -${goldLost}G 빼앗김!` : '';
+        if (m.isLegendary) {
+          State.battleLog = `* 치명타! 절대영역의 문제에 막혀 -${dmgTaken} HP${goldLossTxt} (정답: ${q.answer})`;
+        } else {
+          State.battleLog = `* 오답! -${dmgTaken} HP${goldLossTxt} ${m.cat.banterMiss}`;
+        }
+        State.feedback = {
+          isCorrect: false,
+          userAns,
+          correctAns: q.type === 'short' ? q.answers[0] : q.answer,
+          killed: false
+        };
+      }
+
+      render();
+    }
+
+    function handleNextAfterFeedback() {
+      SoundEngine.select();
+      if (State.hp <= 0) {
+        State.screen = 'gameover';
+        SoundEngine.gameOverJingle();
+        render();
+        return;
+      }
+
+      if (State.feedback && State.feedback.killed) {
+        if (State.wave === 100 && !State.endlessMode) {
+          SoundEngine.kill();
+          State.screen = 'ending';
+          render();
+          return;
+        }
+        spawnWave(State.wave + 1);
+      } else {
+        State.feedback = null;
+        State.eliminatedOpts = [];
+        State.hintShown = false;
+        if (State.monster && State.monster.isLegendary) {
+          State.question = drawQuestion(State.monster.cat.id, 'legendary', State.question.q);
+        } else {
+          State.question = drawQuestion(
+            State.monster.cat.id,
+            State.monster.isBoss ? 'boss' : 'normal',
+            State.question.q
+          );
+        }
+        State.battleLog = `* [${State.monster.name}]의 다음 문제가 출제되었다!`;
+        render();
+      }
+    }
+
+    function applyEliminateChoices(maxRemove = 2) {
+      const q = State.question;
+      if (!q) return false;
+      if (q.type === 'choice' && Array.isArray(q.options)) {
+        const wrongOpts = q.options.filter(o => o !== q.answer && !State.eliminatedOpts.includes(o));
+        if (wrongOpts.length === 0) return false;
+        const shuffled = [...wrongOpts].sort(() => Math.random() - 0.5);
+        const toRemove = shuffled.slice(0, Math.min(maxRemove, wrongOpts.length));
+        State.eliminatedOpts.push(...toRemove);
+        State.hintShown = true;
+        return true;
+      } else if (q.type === 'ox') {
+        const wrongOpt = q.answer === 'O' ? 'X' : 'O';
+        if (State.eliminatedOpts.includes(wrongOpt)) return false;
+        State.eliminatedOpts.push(wrongOpt);
+        State.hintShown = true;
+        return true;
+      } else if (q.type === 'short') {
+        if (State.hintShown) return false;
+        State.hintShown = true;
+        return true;
+      }
+      return false;
+    }
+
+    function useItem(itemKey) {
+      if (State.feedback) return;
+
+      if (State.isParkSeyoonMode) {
+        SoundEngine.wrong();
+        State.actionTab = 'none';
+        State.parkAlertMsg = '천재 박세윤은 아이템 따위 사용하지 않는다!';
+        render();
+        return;
+      }
+
+      if (itemKey === 'hint') {
+        if (State.inv.hint <= 0) return;
+        const ok = applyEliminateChoices(2);
+        if (!ok) {
+          SoundEngine.wrong();
+          showToast('* 더 이상 제거할 오답 선지가 없습니다!');
+          return;
+        }
+        State.inv.hint -= 1;
+        SoundEngine.select();
+        State.battleLog = State.question.type === 'short'
+          ? `* [오답 제거권] 단답형 글자 수 공개 (${State.question.answers[0].length}글자)!`
+          : `* [오답 제거권] 오답 선지를 소거했다!`;
+        State.actionTab = 'none';
+      } else if (itemKey === 'reroll') {
+        if (State.inv.reroll <= 0) return;
+        State.inv.reroll -= 1;
+        SoundEngine.select();
+        State.eliminatedOpts = [];
+        State.hintShown = false;
+        if (State.monster && State.monster.isLegendary) {
+          State.question = drawQuestion(State.monster.cat.id, 'legendary', State.question.q);
+        } else {
+          State.question = drawQuestion(
+            State.monster.cat.id,
+            State.monster.isBoss ? 'boss' : 'normal',
+            State.question.q
+          );
+        }
+        State.battleLog = '* [문제 교체권] 새로운 문제로 교체했다!';
+        State.actionTab = 'none';
+      } else if (itemKey === 'crit') {
+        if (State.inv.crit <= 0 || State.critActive) return;
+        State.inv.crit -= 1;
+        State.critActive = true;
+        SoundEngine.manaCast();
+        State.battleLog = '* [필살의 검기] 다음 정답 시 2배 피해!';
+        State.actionTab = 'none';
+      }
+      render();
+    }
+
+    function useManaSkill(skillKey) {
+      if (State.feedback) return;
+
+      if (State.isParkSeyoonMode) {
+        SoundEngine.wrong();
+        State.actionTab = 'none';
+        State.parkAlertMsg = '천재 박세윤은 아이템 따위 사용하지 않는다!';
+        render();
+        return;
+      }
+
+      if (skillKey === 'eliminate' && State.mana >= 40) {
+        const ok = applyEliminateChoices(2);
+        if (!ok) {
+          SoundEngine.wrong();
+          showToast('* 더 이상 제거할 오답 선지가 없습니다!');
+          return;
+        }
+        State.mana -= 40;
+        SoundEngine.manaCast();
+        State.battleLog = State.question.type === 'short'
+          ? `* [MANA: 오답소거] 정답은 ${State.question.answers[0].length}글자!`
+          : `* [MANA: 오답소거] 오답 선지 2개를 즉시 지웠다!`;
+        State.actionTab = 'none';
+      } else if (skillKey === 'heal' && State.mana >= 50) {
+        if (State.hp >= State.maxHp) {
+          SoundEngine.wrong();
+          showToast('* 이미 HP가 가득 찼습니다!');
+          return;
+        }
+        State.mana -= 50;
+        State.hp = Math.min(State.maxHp, State.hp + 1);
+        SoundEngine.heal();
+        State.battleLog = '* [MANA: 회복] 정신 집중으로 HP +1 회복!';
+        State.actionTab = 'none';
+      } else if (skillKey === 'strike' && State.mana >= 60) {
+        State.mana -= 60;
+        SoundEngine.hitMonster();
+        State.monster.hp = Math.max(0, State.monster.hp - 1);
+        State.actionTab = 'none';
+        if (State.monster.hp === 0) {
+          SoundEngine.kill();
+          State.gold += State.monster.gold;
+          State.score += State.monster.score;
+          const catId = State.monster.cat.id;
+          State.defeatedByCat[catId] = (State.defeatedByCat[catId] || 0) + 1;
+          State.battleLog = `* [MANA: 일격] 직격! [${State.monster.name}]을(를) 격파했다!`;
+          State.feedback = {
+            isCorrect: true,
+            userAns: 'MANA 일격',
+            correctAns: State.question.type === 'short' ? State.question.answers[0] : State.question.answer,
+            killed: true
+          };
+          checkCodexCompletionAndTrigger();
+        } else {
+          State.battleLog = `* [MANA: 일격] ${State.monster.name}에게 1 직접 피해!`;
+        }
+      }
+      render();
+    }
+
+    /* ========================================================================
+       9. 화면 렌더링 엔진 (100vh 단일 화면 · 8-bit 커맨드 UI)
+       ======================================================================== */
+    function renderTopBar() {
+      const waveBadge = State.endlessMode
+        ? `WAVE ${State.wave} [무한]`
+        : `WAVE ${State.wave} / 100`;
+      const modeBadge = State.isParkSeyoonMode
+        ? `<span style="color:#ff66ff; border:1px solid #ff66ff; padding:1px 5px; font-size:11px; white-space:nowrap;">☠세윤</span>`
+        : (State.endlessMode
+          ? `<span style="color:#00ffff; border:1px solid #00ffff; padding:1px 5px; font-size:11px; white-space:nowrap;">∞무한</span>`
+          : '');
+
+      return `
+        <div class="ut-box top-hud-bar">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0; white-space:nowrap;">
+            <span style="color:#ffff00; font-weight:bold; font-size:15px;">${waveBadge}</span>
+            ${modeBadge}
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button onclick="SoundEngine.toggleBgm(); render();" style="border:2px solid #ffffff; background:#000; color:${SoundEngine.bgmMuted ? '#666' : '#00ff00'}; font-family:inherit; font-size:11px; padding:2px 6px; cursor:pointer; white-space:nowrap;">
+              ♪${SoundEngine.bgmMuted ? 'OFF' : 'ON'}
+            </button>
+            <button onclick="SoundEngine.toggleSfx(); render();" style="border:2px solid #ffffff; background:#000; color:${SoundEngine.sfxMuted ? '#666' : '#00ffff'}; font-family:inherit; font-size:11px; padding:2px 6px; cursor:pointer; white-space:nowrap;">
+              SFX:${SoundEngine.sfxMuted ? 'OFF' : 'ON'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCodexModal() {
+      if (!State.codexOpen) return '';
+      const catKeys = Object.keys(CATEGORIES);
+      const clearedCount = catKeys.filter(k => (State.defeatedByCat[k] || 0) >= 1).length;
+      const cardsHtml = catKeys.map(k => {
+        const c = CATEGORIES[k];
+        const count = State.defeatedByCat[k] || 0;
+        const unlocked = count >= 1;
+        return `
+          <div style="border:2px solid ${unlocked ? '#00ff00' : '#444444'}; padding:8px; background:${unlocked ? '#041204' : '#050505'}; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center;">
+            ${renderPixelSvg(c.id, 46, unlocked ? '#00ff00' : '#444444')}
+            <div style="font-size:12px; font-weight:bold; color:${unlocked ? '#ffff00' : '#666666'};">${c.name}</div>
+            <div style="font-size:11px; color:${unlocked ? '#ffffff' : '#444444'};">${unlocked ? `${count}마리 격파` : '???'}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="ut-modal-backdrop" onclick="if(event.target===this){State.codexOpen=false; render();}">
+          <div class="ut-box" style="width:100%; max-width:680px; max-height:88dvh; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #ffffff; padding-bottom:8px;">
+              <span style="color:#ffff00; font-weight:bold; font-size:16px;">* 10개 분야 몬스터 도감 (${clearedCount}/10)</span>
+              <button onclick="State.codexOpen=false; SoundEngine.select(); render();" style="border:2px solid #ffffff; background:#000; color:#fff; font-family:inherit; padding:4px 10px; cursor:pointer;">[X] 닫기</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:8px;">
+              ${cardsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCodexChoiceModal() {
+      if (!State.codexChoiceOpen) return '';
+      return `
+        <div class="ut-modal-backdrop">
+          <div class="ut-box legendary-frame" style="width:100%; max-width:520px; padding:22px 18px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;">
+            <div style="color:#ff66ff; font-size:13px; font-weight:bold; letter-spacing:1px;">★ 10개 분야 도감 100% 달성 ★</div>
+            ${renderPixelSvg('legendary', 88, '#ff44ff')}
+            <div style="font-size:16px; font-weight:bold; color:#ffffff; line-height:1.65; word-break:keep-all;">
+              “당신은 모든 분야의 몬스터를 마주해 도감을 완성했다!<br/>
+              <span style="color:#ff66ff;">레전더리 몬스터</span>를 만나볼까?”
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; margin-top:4px;">
+              <button onclick="resolveCodexChoice(true)" class="ut-cmd-btn" style="border-color:#ff44ff; color:#ff66ff; background:#1a001a; font-size:16px;">
+                <span class="heart-cursor">♥</span> [Y] 만난다
+              </button>
+              <button onclick="resolveCodexChoice(false)" class="ut-cmd-btn" style="border-color:#888888; color:#cccccc; background:#111111; font-size:16px;">
+                <span class="heart-cursor">♥</span> [N] 패스한다
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParkAlertModal() {
+      if (!State.parkAlertMsg) return '';
+      return `
+        <div class="ut-modal-backdrop" onclick="if(event.target===this) closeParkAlert();">
+          <div class="ut-box legendary-frame" style="width:100%; max-width:460px; padding:22px 18px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;">
+            <div style="color:#ff66ff; font-size:13px; font-weight:bold;">☠ 천재 박세윤의 자존심 ☠</div>
+            <div style="font-size:16.5px; font-weight:bold; color:#ffff00; line-height:1.55; word-break:keep-all;">
+              “${State.parkAlertMsg}”
+            </div>
+            <button onclick="closeParkAlert()" class="ut-cmd-btn" style="border-color:#ffff00; color:#ffff00; background:#1a1500; min-width:140px;">
+              <span class="heart-cursor" style="opacity:1;">♥</span> 확인 (ENTER)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+
+      // 1. 시작 화면 (이름 입력칸은 빈 상태로 시작, 미입력 시 쿠사리 경고)
+      if (State.screen === 'title') {
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; text-align:center; gap:14px;">
+            <div class="monster-float">${renderPixelSvg('titleHero', 96, '#ff0000')}</div>
+            <div style="color:#ffff00; font-size:clamp(17px, 3.2vw, 24px); font-weight:bold; line-height:1.35; word-break:keep-all;">
+              박세윤같은 천재가 되기위한<br/>지식쌓기 로그라이크
+            </div>
+
+            <div style="border:2px solid #777; padding:11px 14px; max-width:540px; width:100%; font-size:13px; line-height:1.65; color:#dddddd; text-align:left;">
+              <div>* 10개 분야 몬스터와 지식 대결을 펼쳐 돌파하세요!</div>
+              <div>* <span style="color:#ff66ff; font-weight:bold;">WAVE 100</span>을 돌파하면 특별 엔딩에 도달합니다!</div>
+              <div>* 5의 배수 웨이브: 확률적 악마 동전 내기 &amp; <span style="color:#ffff00;">상점 할인 퀴즈</span></div>
+            </div>
+
+            <div style="width:100%; max-width:360px; display:flex; flex-direction:column; gap:7px;">
+              <label style="font-size:13px; color:#aaaaaa; text-align:left;">* 도전자 이름을 입력하세요:</label>
+              <input id="player-name-input" class="ut-input" type="text" maxlength="12" value="${State.playerName}" placeholder="이름을 입력하세요"
+                onkeydown="if(event.key==='Enter') startNewGame(true);" />
+              ${State.titleError ? `<div style="color:#ff4444; font-size:12.5px; font-weight:bold; text-align:left; line-height:1.4;">${State.titleError}</div>` : ''}
+            </div>
+
+            <button onclick="startNewGame(true)" class="ut-cmd-btn" style="font-size:17px; padding:12px 30px;">
+              <span class="heart-cursor" style="opacity:1;">♥</span> 입장하기 (START)
+            </button>
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 2. 인트로 타자기 컷신 화면
+      if (State.screen === 'intro') {
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div onclick="skipIntro()" class="ut-box ${State.isParkSeyoonMode ? 'legendary-frame' : ''}" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:24px; cursor:pointer;">
+            <div style="width:100%; max-width:640px; border:3px solid ${State.isParkSeyoonMode ? '#ff44ff' : '#ffffff'}; padding:22px; min-height:150px; display:flex; align-items:center;">
+              <div style="font-size:clamp(16px, 2.8vw, 20px); line-height:1.7; white-space:pre-line; color:${State.isParkSeyoonMode ? '#ff99ff' : '#ffffff'}; word-break:keep-all;">
+                ${State.introCurrentText}<span class="blink-cursor">▮</span>
+              </div>
+            </div>
+            <div style="font-size:12.5px; color:#888888;">
+              ${State.introDone ? '* 곧 던전으로 입장합니다...' : '* 화면을 터치하거나 Enter를 누르면 건너뜁니다'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2-1. 레전더리 몬스터 출현 전 암전 경고 화면
+      if (State.screen === 'legendary_warning') {
+        app.innerHTML = `
+          <div onclick="enterLegendaryBattle()" style="flex:1; width:100%; height:100%; background:#000000; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:22px; cursor:pointer;">
+            <div style="width:100%; max-width:620px; border:3px solid #550055; background:#000000; padding:24px 22px; text-align:center; box-shadow: 0 0 24px rgba(180, 0, 180, 0.25);">
+              <div style="font-size:clamp(16px, 3vw, 21px); font-weight:bold; color:#ff66ff; line-height:1.6; letter-spacing:0.5px; word-break:keep-all;">
+                ${State.warningText}<span class="blink-cursor" style="color:#ffffff;">_</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:#555555;">
+              ${State.warningDone ? '* 곧 레전더리 몬스터가 모습을 드러냅니다...' : '* 화면을 누르거나 Enter를 누르면 즉시 마주합니다'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. 악마 몬스터 동전 베팅 화면 (악마 딜러 색상: 크림슨 레드 #ff2a4b)
+      if (State.screen === 'devil_gamble') {
+        const res = State.gambleResult;
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:12px; gap:8px; overflow:hidden; border-color:#ff2a4b;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #551122; padding-bottom:6px;">
+              <span style="color:#ff2a4b; font-weight:bold; font-size:15px;">😈 악마 딜러의 동전 도박 (WAVE ${State.wave})</span>
+              <span style="color:#ffff00; font-size:13px; font-weight:bold;">보유: ${State.gold}G</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:center; gap:14px; padding:4px 0;">
+              <div class="monster-float">${renderPixelSvg('devil', 92, '#ff2a4b')}</div>
+              <div class="speech-bubble" style="border-color:#ff2a4b;">
+                ${res
+                  ? (res.isWin
+                      ? `"칫... 운이 좋군! [${res.outcomeLabel}]이다. 약속대로 +${res.bet}G를 가져가라!"`
+                      : `"크하하하!! [${res.outcomeLabel}]이 나왔다! 네 ${res.bet}G는 내 것이다!"`)
+                  : `"크크크... 상점에 가기 전에 내 동전 내기 한 판 어때? 맞히면 2배, 틀리면 몰수다!"`
+                }
+              </div>
+            </div>
+
+            ${!res ? `
+              <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button onclick="setGambleChoice('HEAD')" class="ut-choice-btn ${State.gambleChoice === 'HEAD' ? 'ut-choice-correct' : ''}" style="justify-content:center;">
+                    🪙 앞면 (HEAD)
+                  </button>
+                  <button onclick="setGambleChoice('TAIL')" class="ut-choice-btn ${State.gambleChoice === 'TAIL' ? 'ut-choice-correct' : ''}" style="justify-content:center;">
+                    🦅 뒷면 (TAIL)
+                  </button>
+                </div>
+
+                <div style="border:2px solid #666; padding:8px; display:flex; flex-direction:column; gap:6px; align-items:center;">
+                  <div style="font-size:14px; color:#ffff00;">베팅 골드: <b>${State.gambleBet}G</b> (보유 ${State.gold}G)</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+                    <button onclick="adjustGambleBet(-10)" class="ut-choice-btn" style="width:auto; min-height:34px; padding:4px 10px;">-10G</button>
+                    <button onclick="adjustGambleBet(10)" class="ut-choice-btn" style="width:auto; min-height:34px; padding:4px 10px;">+10G</button>
+                    <button onclick="adjustGambleBet(50)" class="ut-choice-btn" style="width:auto; min-height:34px; padding:4px 10px;">+50G</button>
+                    <button onclick="adjustGambleBet('all')" class="ut-choice-btn" style="width:auto; min-height:34px; padding:4px 10px; border-color:#ff2a4b; color:#ff6680;">올인!</button>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:8px;">
+                  <button onclick="flipDevilCoin()" class="ut-cmd-btn" ${!State.gambleChoice ? 'disabled' : ''}>
+                    <span class="heart-cursor">♥</span> 동전 던지기!
+                  </button>
+                  <button onclick="startShopQuizStage()" class="ut-cmd-btn" style="border-color:#888; color:#ccc;">
+                    <span class="heart-cursor">♥</span> 거절하고 상점으로
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; flex:1;">
+                <div style="font-size:17px; font-weight:bold; color:${res.isWin ? '#00ff00' : '#ff4444'};">
+                  ${res.isWin ? `★ 승리! +${res.bet}G 획득! (현재 ${State.gold}G)` : `✖ 패배! -${res.bet}G 차감! (현재 ${State.gold}G)`}
+                </div>
+                <button onclick="startShopQuizStage()" class="ut-cmd-btn" style="width:100%; max-width:340px;">
+                  <span class="heart-cursor" style="opacity:1;">♥</span> ${State.gold > 0 ? '상점 할인 시험장으로 이동 ▶' : '다음 라운드로 이동 ▶'}
+                </button>
+              </div>
+            `}
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 4. 5의 배수 웨이브: 상점 고난도 5문제 할인 퀴즈 화면
+      if (State.screen === 'shop_quiz') {
+        const q = State.shopQuestion;
+        const fb = State.shopFeedback;
+        const catInfo = CATEGORIES[q.catId] || CATEGORIES.general;
+
+        let answerUiHtml = '';
+        if (q.type === 'choice') {
+          const isLongOpt = q.options.some(o => String(o).length > 16);
+          answerUiHtml = `
+            <div style="display:grid; grid-template-columns:${isLongOpt ? '1fr' : '1fr 1fr'}; gap:6px;">
+              ${q.options.map((opt, idx) => {
+                let cls = 'ut-choice-btn';
+                if (fb) {
+                  if (opt === fb.correctAns) cls += ' ut-choice-correct';
+                  else if (opt === fb.userAns && !fb.isCorrect) cls += ' ut-choice-wrong';
+                }
+                const safeOpt = String(opt).replace(/'/g, "\\'");
+                return `
+                  <button onclick="submitShopQuizAnswer('${safeOpt}')" class="${cls}" ${fb ? 'disabled' : ''}>
+                    <span class="choice-heart">♥</span>
+                    <span>${idx + 1}. ${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (q.type === 'ox') {
+          answerUiHtml = `
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              ${['O', 'X'].map(ox => {
+                let cls = 'ut-ox-btn';
+                if (fb) {
+                  if (ox === fb.correctAns) cls += ' ut-choice-correct';
+                  else if (ox === fb.userAns && !fb.isCorrect) cls += ' ut-choice-wrong';
+                }
+                return `
+                  <button onclick="submitShopQuizAnswer('${ox}')" class="${cls}" ${fb ? 'disabled' : ''}>
+                    <span style="font-size:32px; font-weight:bold; line-height:1;">${ox}</span>
+                    <span style="font-size:12px;">${ox === 'O' ? '그렇다 (O)' : '아니다 (X)'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          answerUiHtml = `
+            <div style="display:flex; gap:8px;">
+              <input id="shop-short-input" class="ut-input" type="text" placeholder="정답 입력 후 Enter" ${fb ? 'disabled' : ''}
+                onkeydown="if(event.key==='Enter') submitShopQuizAnswer(this.value);" />
+              <button onclick="submitShopQuizAnswer(document.getElementById('shop-short-input').value)" class="ut-cmd-btn" style="white-space:nowrap;" ${fb ? 'disabled' : ''}>제출</button>
+            </div>
+          `;
+        }
+
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:10px 12px; gap:6px; min-height:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #555; padding-bottom:5px; font-size:13px;">
+              <span style="color:#ffff00; font-weight:bold;">🛒 상점 주인장의 할인 시험 (${Math.min(5, State.shopStep + (fb ? 0 : 1))}/5)</span>
+              <span style="color:#00ff00; font-weight:bold;">현재 할인율: ${State.shopDiscount}%</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+              <div class="monster-float">${renderPixelSvg('shopkeeper', 72, '#ffff00')}</div>
+              <div class="speech-bubble" style="font-size:12.5px;">${State.shopLog}</div>
+            </div>
+
+            <div class="q-scroll-area" style="border-top:2px solid #444; padding-top:6px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:#00ffff;">
+                <span>[분야: ${catInfo.name}]</span>
+                <span>고난도 (${'★'.repeat(Math.min(10, q.diff))} ${Math.min(10, q.diff)}/10)</span>
+              </div>
+              <div style="font-size:15px; font-weight:bold; line-height:1.4; color:#ffffff; word-break:keep-all;">
+                ${q.q}
+              </div>
+              ${answerUiHtml}
+            </div>
+
+            ${fb ? `
+              <button onclick="nextShopQuizStep()" class="ut-cmd-btn" style="width:100%;">
+                <span class="heart-cursor" style="opacity:1;">♥</span> ${State.shopStep >= 5 ? `상점 입장하기 (${State.shopDiscount}% 할인 적용) ▶` : '다음 할인 문제 ▶'}
+              </button>
+            ` : ''}
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 5. 상점 화면 (5문제 정답률에 따른 할인율 적용)
+      if (State.screen === 'shop') {
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:12px; gap:8px; min-height:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:2px solid #ffffff; padding-bottom:6px;">
+              <span style="color:#ffff00; font-size:15.5px; font-weight:bold;">🛒 지식 상점 (${State.shopDiscount}% 할인 중!)</span>
+              <div style="display:flex; align-items:center; gap:10px; font-size:14px; font-weight:bold;">
+                <span style="color:#00ff00;">♥ HP ${State.hp}/${State.maxHp}</span>
+                <span style="color:#ffff00;">보유: ${State.gold}G</span>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px; justify-content:center;">
+              ${renderPixelSvg('shopkeeper', 68, '#ffff00')}
+              <div class="speech-bubble" style="font-size:13px;">
+                "5문제 중 ${State.shopCorrectCount}문제를 맞혔군! 전 품목 <b>${State.shopDiscount}% 할인</b> 가격으로 모시지!"
+              </div>
+            </div>
+
+            <div class="q-scroll-area" style="gap:6px;">
+              ${SHOP_ITEMS.map(item => {
+                const discounted = Math.max(5, Math.round(item.basePrice * (1 - State.shopDiscount / 100)));
+                const canBuy = State.gold >= discounted;
+                return `
+                  <div style="border:2px solid ${canBuy ? '#ffffff' : '#444444'}; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                      <div style="font-weight:bold; font-size:14.5px; color:${canBuy ? '#ffff00' : '#777777'};">${item.name}</div>
+                      <div style="font-size:12px; color:#bbbbbb;">${item.desc}</div>
+                    </div>
+                    <button onclick="buyShopItem('${item.id}')" class="ut-cmd-btn" style="padding:6px 12px; font-size:13px; min-height:38px;" ${!canBuy ? 'disabled' : ''}>
+                      ${State.shopDiscount > 0 ? `<span style="text-decoration:line-through; color:#888; font-size:11px;">${item.basePrice}G</span>` : ''}
+                      <span>${discounted}G</span>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <button onclick="leaveShop()" class="ut-cmd-btn" style="width:100%;">
+              <span class="heart-cursor" style="opacity:1;">♥</span> ${State.wave === 100 && !State.endlessMode ? '엔딩으로 이동 ▶' : `상점 나가기 (WAVE ${State.wave + 1}로 출발) ▶`}
+            </button>
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 6. 100웨이브 돌파 엔딩 화면 (계속 플레이 버튼 지원)
+      if (State.screen === 'ending') {
+        const clearedCats = Object.keys(CATEGORIES).filter(k => (State.defeatedByCat[k] || 0) >= 1).length;
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box legendary-frame" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; gap:12px;">
+            <div style="color:#ff66ff; font-size:14px; font-weight:bold; letter-spacing:1px;">★ CONGRATULATIONS · WAVE 100 CLEAR ★</div>
+            <div class="monster-float">${renderPixelSvg('legendary', 92, '#ffff00')}</div>
+            <div style="color:#ffff00; font-size:clamp(18px, 3vw, 24px); font-weight:bold; line-height:1.4; word-break:keep-all;">
+              ${State.isParkSeyoonMode
+                ? '전설의 박세윤 본인이 직접 100웨이브 절대영역을 제패했습니다!!'
+                : `축하합니다! [${State.playerName}]님은 마침내 박세윤같은 천재가 되었습니다!!`}
+            </div>
+
+            <div style="border:2px solid #ffffff; padding:12px 16px; width:100%; max-width:460px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13.5px; text-align:left;">
+              <div>최종 점수: <b style="color:#ffff00;">${State.score.toLocaleString()}</b></div>
+              <div>정답 수: <b style="color:#00ff00;">${State.solvedCount}문제</b></div>
+              <div>최대 콤보: <b style="color:#ff8c00;">${State.maxCombo} COMBO</b></div>
+              <div>도감 달성: <b style="color:#00ffff;">${clearedCats} / 10 분야</b></div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100%; max-width:520px; margin-top:4px;">
+              <button onclick="continueEndlessMode()" class="ut-cmd-btn" style="flex:1; min-width:190px; border-color:#00ffff; color:#00ffff; background:#001818;">
+                <span class="heart-cursor" style="opacity:1;">♥</span> 계속 플레이 (WAVE 101~)
+              </button>
+              <button onclick="State.screen='title'; State.playerName=''; State.titleError=''; render();" class="ut-cmd-btn" style="flex:1; min-width:190px;">
+                <span class="heart-cursor">♥</span> 처음부터 다시하기
+              </button>
+            </div>
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 7. 게임 오버 화면 (다시 플레이 시 이름 입력창부터 시작)
+      if (State.screen === 'gameover') {
+        app.innerHTML = `
+          ${renderTopBar()}
+          <div class="ut-box" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; gap:14px; border-color:#ff0000;">
+            <div style="color:#ff0000; font-size:26px; font-weight:bold; letter-spacing:2px;">GAME OVER</div>
+            ${renderPixelSvg('titleHero', 76, '#555555')}
+            <div style="font-size:15px; color:#dddddd; line-height:1.5; word-break:keep-all;">
+              “포기하지 마라, <b>${State.playerName}</b>! 지식의 탐구는 끝이 없다...”
+            </div>
+
+            <div style="border:2px solid #777777; padding:12px 16px; width:100%; max-width:440px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13.5px; text-align:left;">
+              <div>도달 웨이브: <b style="color:#ffff00;">WAVE ${State.wave}</b></div>
+              <div>최종 점수: <b style="color:#00ff00;">${State.score.toLocaleString()}</b></div>
+              <div>정답 수: <b style="color:#00ffff;">${State.solvedCount}문제</b></div>
+              <div>최대 콤보: <b style="color:#ff8c00;">${State.maxCombo} COMBO</b></div>
+            </div>
+
+            <button onclick="State.screen='title'; State.playerName=''; State.titleError=''; render();" class="ut-cmd-btn" style="font-size:16px; padding:12px 26px;">
+              <span class="heart-cursor" style="opacity:1;">♥</span> 다시 플레이 (이름 입력)
+            </button>
+          </div>
+          ${renderCodexModal()}
+          ${renderCodexChoiceModal()}
+          ${renderParkAlertModal()}
+        `;
+        return;
+      }
+
+      // 8. 메인 전투 화면 (100vh 무스크롤, 선지 겹침 방지 & 8-bit 커맨드 UI)
+      const m = State.monster;
+      const q = State.question;
+      const fb = State.feedback;
+      const isHotCombo = State.combo >= 3;
+      const monHpPct = Math.max(0, Math.round((m.hp / m.maxHp) * 100));
+      const playerHpPct = Math.max(0, Math.round((State.hp / State.maxHp) * 100));
+
+      let monColor = '#ffffff';
+      if (m.isLegendary) monColor = '#ff33ff';
+      else if (m.isBoss) monColor = '#ff4444';
+      else if (m.isGoblin) monColor = '#ffff00';
+
+      const frameCls = m.isLegendary ? 'legendary-frame' : (isHotCombo ? 'combo-frame' : '');
+      const penaltyHp = getWrongHpPenalty(State.wave, m.isLegendary);
+      const clampedDiff = Math.min(10, Math.max(1, q.diff || 1));
+      const diffLabel = m.isLegendary
+        ? `<span class="mystery-diff-badge">난이도: ???</span> <span style="color:#ff5555; font-weight:bold;">(오답 시 -${penaltyHp} HP)</span>`
+        : `<span style="color:#ffff00;">난이도 ${'★'.repeat(clampedDiff)} (${clampedDiff}/10)</span> <span style="color:#ff6666;">(오답 시 -${penaltyHp} HP)</span>`;
+
+      let quizBodyHtml = '';
+      if (q.type === 'choice') {
+        const isLongOpt = q.options.some(o => String(o).length > 16);
+        quizBodyHtml = `
+          <div style="display:grid; grid-template-columns:${isLongOpt ? '1fr' : '1fr 1fr'}; gap:6px;">
+            ${q.options.map((opt, idx) => {
+              const isElim = State.eliminatedOpts.includes(opt);
+              let cls = 'ut-choice-btn';
+              if (fb) {
+                if (opt === fb.correctAns) cls += ' ut-choice-correct';
+                else if (opt === fb.userAns && !fb.isCorrect) cls += ' ut-choice-wrong';
+              } else if (isElim) {
+                cls += ' ut-choice-eliminated';
+              }
+              const safeOpt = String(opt).replace(/'/g, "\\'");
+              return `
+                <button onclick="submitAnswer('${safeOpt}')" class="${cls}" ${(fb || isElim) ? 'disabled' : ''}>
+                  <span class="choice-heart">♥</span>
+                  <span>${idx + 1}. ${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'ox') {
+        quizBodyHtml = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            ${['O', 'X'].map(ox => {
+              const isElim = State.eliminatedOpts.includes(ox);
+              let cls = 'ut-ox-btn';
+              if (fb) {
+                if (ox === fb.correctAns) cls += ' ut-choice-correct';
+                else if (ox === fb.userAns && !fb.isCorrect) cls += ' ut-choice-wrong';
+              } else if (isElim) {
+                cls += ' ut-choice-eliminated';
+              }
+              return `
+                <button onclick="submitAnswer('${ox}')" class="${cls}" ${(fb || isElim) ? 'disabled' : ''}>
+                  <span style="font-size:32px; font-weight:bold; line-height:1;">${ox}</span>
+                  <span style="font-size:12px;">${ox === 'O' ? '그렇다 (O)' : '아니다 (X)'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        quizBodyHtml = `
+          <div style="display:flex; gap:8px;">
+            <input id="battle-short-input" class="ut-input" type="text" placeholder="정답 입력 후 Enter" ${fb ? 'disabled' : ''}
+              onkeydown="if(event.key==='Enter') submitAnswer(this.value);" />
+            <button onclick="submitAnswer(document.getElementById('battle-short-input').value)" class="ut-cmd-btn" style="white-space:nowrap;" ${fb ? 'disabled' : ''}>제출</button>
+          </div>
+        `;
+      }
+
+      // 아이템 / MANA 패널 (이모티콘 제거 & 8-bit 언더테일 메뉴 박스 스타일)
+      let subDrawerHtml = '';
+      if (!fb && State.actionTab === 'item') {
+        subDrawerHtml = `
+          <div class="ut-drawer-box item-drawer">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #4d2e00; padding-bottom:4px; font-size:12px;">
+              <span style="color:#ff9d1c; font-weight:bold;">* [ITEM] 사용할 도구를 선택하세요</span>
+              <button onclick="State.actionTab='none'; SoundEngine.select(); render();" style="border:2px solid #888888; background:#000000; color:#cccccc; font-family:inherit; font-size:11px; padding:2px 7px; cursor:pointer;">[X] 닫기</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button onclick="useItem('hint')" class="ut-slot-btn" ${State.inv.hint <= 0 ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 오답제거 (${State.inv.hint}개)</span>
+              </button>
+              <button onclick="useItem('reroll')" class="ut-slot-btn" ${State.inv.reroll <= 0 ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 문제교체 (${State.inv.reroll}개)</span>
+              </button>
+              <button onclick="useItem('crit')" class="ut-slot-btn" ${(State.inv.crit <= 0 || State.critActive) ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 필살검기 (${State.inv.crit}개)</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (!fb && State.actionTab === 'mana') {
+        subDrawerHtml = `
+          <div class="ut-drawer-box mana-drawer">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #00444d; padding-bottom:4px; font-size:12px;">
+              <span style="color:#00e5ff; font-weight:bold;">* [MANA: ${State.mana}%] 발동할 스킬을 선택하세요</span>
+              <button onclick="State.actionTab='none'; SoundEngine.select(); render();" style="border:2px solid #888888; background:#000000; color:#cccccc; font-family:inherit; font-size:11px; padding:2px 7px; cursor:pointer;">[X] 닫기</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button onclick="useManaSkill('eliminate')" class="ut-slot-btn mana-slot" ${State.mana < 40 ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 오답소거 [40%]</span>
+              </button>
+              <button onclick="useManaSkill('heal')" class="ut-slot-btn mana-slot" ${(State.mana < 50 || State.hp >= State.maxHp) ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 집중회복 [50%]</span>
+              </button>
+              <button onclick="useManaSkill('strike')" class="ut-slot-btn mana-slot" ${State.mana < 60 ? 'disabled' : ''}>
+                <span class="slot-heart">♥</span>
+                <span>* 마력일격 [60%]</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        ${renderTopBar()}
+
+        <!-- 상단 몬스터 스테이지 (크기 확대) -->
+        <div class="ut-box ${frameCls}" style="flex:1.15; min-height:155px; padding:10px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="font-weight:bold; font-size:15.5px; color:${monColor}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${m.name}
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span style="font-size:12.5px; color:#cccccc;">HP ${m.hp}/${m.maxHp}</span>
+              <div class="hp-bar-outer" style="width:94px; height:14px;">
+                <div class="hp-bar-inner-monster" style="width:${monHpPct}%; background:${monColor};"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex:1; display:flex; align-items:center; justify-content:center; gap:18px; min-height:105px;">
+            <div class="${fb && fb.isCorrect ? 'monster-hit' : 'monster-float'}" style="flex-shrink:0;">
+              ${renderPixelSvg(m.sprite, 108, monColor)}
+            </div>
+            <div class="speech-bubble" style="font-size:14px; padding:10px 14px;">${m.quote}</div>
+          </div>
+        </div>
+
+        <!-- 중단 퀴즈 & 선택지 창 (빈 여백 축소) -->
+        <div class="ut-box" style="flex-shrink:0; padding:8px 12px; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; font-size:12px; border-bottom:1px solid #444; padding-bottom:4px; flex-shrink:0;">
+            <span style="color:#00ffff; font-weight:bold;">[${m.cat.name}]</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${State.critActive ? `<span style="color:#ff4444; font-weight:bold;">⚔️2배 피해 장전!</span>` : ''}
+              ${diffLabel}
+            </div>
+          </div>
+
+          <div class="q-scroll-area" style="flex:none; max-height:245px;">
+            <div style="font-size:clamp(14px, 2.2vw, 16.5px); font-weight:bold; line-height:1.38; color:#ffffff; word-break:keep-all;">
+              ${q.q}
+            </div>
+            ${State.hintShown && q.hint ? `<div style="font-size:12px; color:#ffff00; border-left:3px solid #ffff00; padding-left:7px;">* 단서: ${q.hint}</div>` : ''}
+            ${quizBodyHtml}
+          </div>
+
+          ${subDrawerHtml}
+
+          <div class="battle-ticker">${State.battleLog}</div>
+
+          ${fb ? `
+            <button onclick="handleNextAfterFeedback()" class="ut-cmd-btn" style="width:100%; flex-shrink:0;">
+              <span class="heart-cursor" style="opacity:1;">♥</span> ${State.hp <= 0 ? '결과 확인하기 ▶' : (fb.killed ? (State.wave === 100 && !State.endlessMode ? '엔딩 보기 ▶' : '다음 웨이브로 전진 ▶') : '다음 문제 계속 풀기 ▶')}
+            </button>
+          ` : ''}
+        </div>
+
+        <!-- 하단 플레이어 상태 & 3대 커맨드 버튼 -->
+        <div class="ut-box" style="padding:7px 10px; display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12.5px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="color:#ff0000; font-weight:bold;">♥ ${State.playerName}</span>
+              <div class="hp-bar-outer" style="width:78px; height:13px;">
+                <div class="hp-bar-inner-player" style="width:${playerHpPct}%;"></div>
+              </div>
+              <span style="color:#ffff00; font-weight:bold;">${State.hp}/${State.maxHp}</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; font-weight:bold;">
+              <span style="color:#00e5ff;">MANA ${State.mana}%</span>
+              <span style="color:#ffff00;">${State.gold}G</span>
+              <span style="color:#00ff00;">${State.score.toLocaleString()}점</span>
+              ${State.combo >= 2 ? `<span style="color:#ff8c00;">${State.combo}연속!</span>` : ''}
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px;">
+            <button onclick="if(State.isParkSeyoonMode){SoundEngine.wrong();State.parkAlertMsg='천재 박세윤은 아이템 따위 사용하지 않는다!';render();return;} State.actionTab = (State.actionTab==='item'?'none':'item'); SoundEngine.select(); render();"
+              class="ut-cmd-btn ${State.actionTab === 'item' ? 'active-cmd' : ''}" ${fb ? 'disabled' : ''}>
+              <span class="heart-cursor">♥</span>
+              ${renderPixelSvg('iconBag', 16, '#ff9d1c')}
+              <span>가방</span>
+            </button>
+            <button onclick="if(State.isParkSeyoonMode){SoundEngine.wrong();State.parkAlertMsg='천재 박세윤은 아이템 따위 사용하지 않는다!';render();return;} State.actionTab = (State.actionTab==='mana'?'none':'mana'); SoundEngine.select(); render();"
+              class="ut-cmd-btn mana-tab-btn ${State.actionTab === 'mana' ? 'active-cmd' : ''}" ${fb ? 'disabled' : ''}>
+              <span class="heart-cursor">♥</span>
+              ${renderPixelSvg('iconFlame', 16, '#00e5ff')}
+              <span>MANA</span>
+            </button>
+            <button onclick="State.codexOpen=true; SoundEngine.select(); render();" class="ut-cmd-btn">
+              <span class="heart-cursor">♥</span>
+              ${renderPixelSvg('iconBook', 16, '#ff9d1c')}
+              <span>도감</span>
+            </button>
+          </div>
+        </div>
+
+        ${State.toastMsg ? `
+          <div style="position:fixed; top:50px; left:50%; transform:translateX(-50%); z-index:110; border:3px solid #ffff00; background:#000000; color:#ffff00; padding:7px 14px; font-size:13px; font-weight:bold; white-space:nowrap; max-width:94vw; overflow:hidden; text-overflow:ellipsis;">
+            ${State.toastMsg}
+          </div>
+        ` : ''}
+
+        ${renderCodexModal()}
+        ${renderCodexChoiceModal()}
+        ${renderParkAlertModal()}
+      `;
+
+      // 단답형 입력칸 자동 포커스
+      if (!fb) {
+        const shortInput = document.getElementById('battle-short-input');
+        if (shortInput) shortInput.focus();
+      }
+    }
+
+    /* ========================================================================
+       10. 키보드 단축키 지원 & 초기 렌더링 실행
+       ======================================================================== */
+    document.addEventListener('keydown', (e) => {
+      if (State.parkAlertMsg) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+          e.preventDefault();
+          closeParkAlert();
+        }
+        return;
+      }
+
+      if (State.codexChoiceOpen) {
+        if (e.key.toLowerCase() === 'y' || e.key === 'Enter') {
+          e.preventDefault();
+          resolveCodexChoice(true);
+        } else if (e.key.toLowerCase() === 'n' || e.key === 'Escape') {
+          e.preventDefault();
+          resolveCodexChoice(false);
+        }
+        return;
+      }
+
+      if (State.codexOpen) {
+        if (e.key === 'Escape') {
+          State.codexOpen = false;
+          render();
+        }
+        return;
+      }
+
+      if (State.screen === 'intro') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          skipIntro();
+        }
+        return;
+      }
+
+      if (State.screen === 'legendary_warning') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          enterLegendaryBattle();
+        }
+        return;
+      }
+
+      if (State.screen === 'battle') {
+        if (State.feedback) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleNextAfterFeedback();
+          }
+          return;
+        }
+        const q = State.question;
+        if (q && q.type === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const opt = q.options[idx];
+          if (opt && !State.eliminatedOpts.includes(opt)) {
+            submitAnswer(opt);
+          }
+        } else if (q && q.type === 'ox') {
+          if (e.key.toLowerCase() === 'o' || e.key === '1') {
+            if (!State.eliminatedOpts.includes('O')) submitAnswer('O');
+          } else if (e.key.toLowerCase() === 'x' || e.key === '2') {
+            if (!State.eliminatedOpts.includes('X')) submitAnswer('X');
+          }
+        }
+      } else if (State.screen === 'shop_quiz') {
+        if (State.shopFeedback) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            nextShopQuizStep();
+          }
+          return;
+        }
+        const q = State.shopQuestion;
+        if (q && q.type === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (q.options[idx]) submitShopQuizAnswer(q.options[idx]);
+        } else if (q && q.type === 'ox') {
+          if (e.key.toLowerCase() === 'o' || e.key === '1') submitShopQuizAnswer('O');
+          else if (e.key.toLowerCase() === 'x' || e.key === '2') submitShopQuizAnswer('X');
+        }
+      }
+    });
+
+    window.addEventListener('load', () => {
+      render();
+      const nameInput = document.getElementById('player-name-input');
+      if (nameInput) nameInput.focus();
+    });
+  </script>
+</body>
+</html>
